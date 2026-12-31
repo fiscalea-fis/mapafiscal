@@ -18,7 +18,7 @@
     '#mf-dlg h2{font:700 24px var(--f-head,system-ui);margin:0 0 6px}' +
     '#mf-dlg p{margin:0 0 14px;color:var(--muted,#9AA9C7);font-size:14px;line-height:1.55}' +
     '#mf-dlg label{display:block;font-size:13px;color:var(--muted,#9AA9C7);margin-bottom:12px}' +
-    '#mf-dlg input[type=email],#mf-dlg input[type=password]{width:100%;margin-top:5px;padding:12px 13px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--card2,rgba(255,255,255,.09));color:var(--fg,#EAF0FF);font:inherit;font-size:16px}' +
+    '#mf-dlg input[type=email],#mf-dlg input[type=password],#mf-dlg input[type=text]{width:100%;margin-top:5px;padding:12px 13px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--card2,rgba(255,255,255,.09));color:var(--fg,#EAF0FF);font:inherit;font-size:16px}' +
     '#mf-dlg .mf-ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fg,#EAF0FF)}' +
     '#mf-dlg .mf-ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#8B5CF6}' +
     '#mf-dlg .mf-ck a{text-decoration:underline}' +
@@ -27,6 +27,8 @@
     '#mf-dlg .mf-alt{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px}' +
     '#mf-dlg .mf-alt button{text-decoration:underline;color:var(--fg,#EAF0FF);background:none;border:0;cursor:pointer;font:inherit;padding:2px 0}' +
     '#mf-dlg .mf-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--card,rgba(255,255,255,.06));color:inherit;font-size:20px;cursor:pointer}' +
+    '#mf-login .mf-short{display:none}@media(max-width:620px){#mf-login .mf-hi{display:none}#mf-login .mf-short{display:inline}}' +
+    '#mf-dlg .mf-sv{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--card,rgba(255,255,255,.06));color:inherit;font:600 14px var(--f-body,system-ui);cursor:pointer;margin:-4px 0 14px}' +
     '#mf-msg{min-height:1.4em;font-size:13.5px;margin:10px 0 0;border-radius:10px}' +
     '#mf-msg.err{color:#FB7185}#mf-msg.ok{color:#4ADE80}';
 
@@ -36,6 +38,14 @@
     if (text != null) e.textContent = text;
     return e;
   }
+
+  function saudacao() { var h = new Date().getHours(); return h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite'; }
+  function nomeCompleto() { var m = user && user.user_metadata && user.user_metadata.nome; return (m || '').replace(/\s+/g, ' ').trim(); }
+  function primeiroNome() {
+    var n = nomeCompleto().split(' ')[0] || '';
+    return n ? n.charAt(0).toLocaleUpperCase('pt-BR') + n.slice(1) : '';
+  }
+  function nomeValido(n) { n = (n || '').replace(/\s+/g, ' ').trim(); return n.length >= 5 && n.length <= 80 && n.indexOf(' ') > 0 && n.split(' ').every(function (w) { return w.length >= 1; }) && /^[A-Za-zÀ-ÖØ-öø-ÿ'’. -]+$/.test(n); }
 
   var st = el('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -70,12 +80,19 @@
       return;
     }
     if (v === 'conta') {
-      t.textContent = 'Sua conta';
       d.textContent = (user && user.email ? user.email : '') + (plano ? ' · Plano: ' + plano : '');
+      var pn = primeiroNome();
+      t.textContent = saudacao() + (pn ? ', ' + pn : '') + '!';
+      var fn = field('mf-nome', 'Seu nome e sobrenome', 'text', 'name'); fn.querySelector('input').value = nomeCompleto(); fn.querySelector('input').removeAttribute('required'); fn.querySelector('input').setAttribute('maxlength', '80');
+      form.appendChild(fn);
+      var sv = el('button', { type: 'button', class: 'mf-sv' }, nomeCompleto() ? 'Salvar nome' : 'Adicionar meu nome');
+      sv.onclick = salvarNome; form.appendChild(sv);
       var out = el('button', { type: 'submit', class: 'mf-go' }, 'Sair'); form.appendChild(out);
     } else if (v === 'criar') {
       t.textContent = 'Criar conta';
       d.textContent = 'Use um e-mail seu. A senha precisa ter pelo menos 8 caracteres.';
+      var fnm = field('mf-nome', 'Nome e sobrenome', 'text', 'name'); fnm.querySelector('input').setAttribute('maxlength', '80'); fnm.querySelector('input').setAttribute('placeholder', 'Ex.: Maria Silva');
+      form.appendChild(fnm);
       form.appendChild(field('mf-email', 'E-mail', 'email', 'email'));
       form.appendChild(field('mf-pass', 'Senha', 'password', 'new-password'));
       var ck = el('label', { class: 'mf-ck' }); var c = el('input', { type: 'checkbox', id: 'mf-ok', required: 'required' });
@@ -138,12 +155,14 @@
     if (view !== 'conta' && view !== 'novasenha' && !validEmail((email || '').trim())) { say('Digite um e-mail válido.'); return; }
     if ((view === 'criar' || view === 'novasenha') && (!pass || pass.length < 8)) { say('A senha precisa ter pelo menos 8 caracteres.'); return; }
     if (view === 'entrar' && !pass) { say('Digite sua senha.'); return; }
+    var nomeIn = (form.querySelector('#mf-nome') || {}).value;
+    if (view === 'criar' && !nomeValido(nomeIn)) { say('Digite seu nome e sobrenome (apenas letras).'); return; }
     if (view === 'criar' && !form.querySelector('#mf-ok').checked) { say('Aceite os termos e a política de privacidade para criar a conta.'); return; }
     if (sub) sub.disabled = true; say('');
     email = (email || '').trim();
     var p;
     if (view === 'conta') p = client.auth.signOut().then(function (r) { if (r.error) throw r.error; close(); });
-    else if (view === 'criar') p = client.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: redirect } }).then(function (r) {
+    else if (view === 'criar') p = client.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: redirect, data: { nome: (nomeIn || '').replace(/\s+/g, ' ').trim() } } }).then(function (r) {
       if (r.error) throw r.error;
       if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) { say(ERR['User already registered']); return; }
       if (r.data && r.data.session) { close(); } else say('Cadastro criado. Enviamos um e-mail de confirmação: abra o link para ativar a conta.', true);
@@ -159,7 +178,12 @@
   });
 
   function paint() {
-    btn.textContent = user ? 'Conta' : 'Entrar';
+    btn.textContent = '';
+    if (user) {
+      var pn = primeiroNome();
+      var hi = el('span', { class: 'mf-hi' }, saudacao() + (pn ? ', ' + pn : ''));
+      btn.appendChild(hi); btn.appendChild(el('span', { class: 'mf-short' }, 'Conta'));
+    } else btn.appendChild(document.createTextNode('Entrar'));
     btn.setAttribute('aria-label', user ? 'Minha conta (' + (user.email || '') + ')' : 'Entrar ou criar conta');
   }
   function loadPlan() {
@@ -170,6 +194,33 @@
     }, function () {});
   }
   function setUser(u) { user = u || null; window.MF_USER = user ? { id: user.id, email: user.email } : null; paint(); loadPlan(); if (!user) { plano = null; window.MF_PLANO = null; } }
+
+  function salvarNome() {
+    var inp = form.querySelector('#mf-nome'), n = ((inp && inp.value) || '').replace(/\s+/g, ' ').trim();
+    if (!nomeValido(n)) { say('Digite seu nome e sobrenome (apenas letras).'); return; }
+    if (!client || !user) return;
+    client.auth.updateUser({ data: { nome: n } }).then(function (r) {
+      if (r.error) throw r.error;
+      client.from('profiles').update({ nome: n }).eq('id', user.id).then(function () {}, function () {});
+      show('conta'); say('Nome salvo.', true);
+    }).catch(function (e) { say(human(e)); });
+  }
+
+  /* Dados do usuário na nuvem (tabela user_data, protegida por RLS: cada um só acessa os seus). */
+  window.MF_CLOUD = {
+    pull: function () {
+      if (!client || !user) return Promise.reject(new Error('sem login'));
+      return client.from('user_data').select('chave,valor').then(function (r) {
+        if (r.error) throw r.error;
+        var o = {}; (r.data || []).forEach(function (x) { o[x.chave] = x.valor; }); return o;
+      });
+    },
+    push: function (chave, valor) {
+      if (!client || !user) return Promise.reject(new Error('sem login'));
+      return client.from('user_data').upsert({ user_id: user.id, chave: chave, valor: valor, atualizado_em: new Date().toISOString() }).then(function (r) { if (r.error) throw r.error; });
+    }
+  };
+  setInterval(function () { if (user) paint(); }, 60000);
 
   function init() {
     if (!window.supabase || !window.supabase.createClient) return;

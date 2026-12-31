@@ -363,7 +363,7 @@ details.why summary{cursor:pointer;font-weight:600}
   <article class="module-card"><h3>Consulta de NCM</h3><p>Use a consulta oficial para validar a classificação fiscal. A descrição comercial, sozinha, não determina o NCM.</p><div class="status-note">Tenha em mãos composição, função, aplicação, processo de fabricação e características técnicas do produto.</div><div class="action-row"><a class="btn main" href="https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias" target="_blank" rel="noopener">Classificação fiscal — Receita ↗</a><a class="btn" href="https://portalunico.siscomex.gov.br/" target="_blank" rel="noopener">Portal Siscomex ↗</a></div></article>
   <article class="module-card"><h3>Documentos fiscais</h3><p>Atalhos para documentação técnica, notas e manuais oficiais.</p><div class="action-row"><a class="btn" href="https://www.nfe.fazenda.gov.br/portal/" target="_blank" rel="noopener">NF-e / NFC-e ↗</a><a class="btn" href="https://www.cte.fazenda.gov.br/portal/" target="_blank" rel="noopener">CT-e ↗</a><a class="btn" href="https://dfe-portal.svrs.rs.gov.br/Mdfe" target="_blank" rel="noopener">MDF-e (SVRS) ↗</a></div></article>
  </div>
- <div class="panel" style="padding:20px;margin-top:14px"><h3 style="margin-top:0">Checklist de conferência antes de emitir</h3><p class="sub">Marque os itens concluídos. O progresso fica salvo neste navegador.</p><div id="checklist" class="mini-list"></div><div class="kpi-grid"><div class="kpi"><b id="checkCount">0/8</b><span>itens concluídos</span></div><div class="kpi"><b id="checkPct">0%</b><span>progresso</span></div></div><button class="btn" id="checkReset">Limpar checklist</button></div>
+ <div class="panel" style="padding:20px;margin-top:14px"><h3 style="margin-top:0">Checklist de conferência antes de emitir</h3><p class="sub">Marque os itens concluídos. O progresso fica salvo neste navegador e, se você estiver logado, na sua conta.</p><div id="checklist" class="mini-list"></div><div class="kpi-grid"><div class="kpi"><b id="checkCount">0/8</b><span>itens concluídos</span></div><div class="kpi"><b id="checkPct">0%</b><span>progresso</span></div></div><button class="btn" id="checkReset">Limpar checklist</button></div>
 </section>
 <section class="blk wrap rev" id="reforma">
  <span class="eyebrow">Reforma tributária</span><h2 class="t">Acompanhe a transição com fontes oficiais</h2>
@@ -380,7 +380,7 @@ details.why summary{cursor:pointer;font-weight:600}
 </section>
 <section class="blk wrap rev" id="favoritos">
  <span class="eyebrow">Minha rotina</span><h2 class="t">Favoritos e histórico de consulta</h2><p class="sub">Seus favoritos e consultas ficam salvos apenas neste navegador e não são enviados a servidor. Não registre dados de clientes ou de documentos fiscais.</p>
- <div class="module-grid"><div class="module-card"><h3>CFOPs favoritos</h3><div id="favList" class="mini-list"><p class="ginfo">Nenhum favorito salvo.</p></div></div><div class="module-card"><h3>Consultas recentes</h3><div id="historyList" class="mini-list"><p class="ginfo">Nenhuma consulta recente.</p></div><button class="btn" id="historyClear">Limpar histórico</button></div></div>
+ <p class="ginfo" id="syncNote" style="margin:0 0 12px"></p><div class="module-grid"><div class="module-card"><h3>CFOPs favoritos</h3><div id="favList" class="mini-list"><p class="ginfo">Nenhum favorito salvo.</p></div></div><div class="module-card"><h3>Consultas recentes</h3><div id="historyList" class="mini-list"><p class="ginfo">Nenhuma consulta recente.</p></div><button class="btn" id="historyClear">Limpar histórico</button></div></div>
 </section>
 
 </main>
@@ -753,7 +753,7 @@ const famLabel=code=>fam(code)||'Faixa não identificada nesta referência — c
   $('#theme').onclick=()=>{
     const cur=document.documentElement.dataset.theme||'dark';
     const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;
-    try{localStorage.setItem('mf-theme',n)}catch(e){}
+    try{localStorage.setItem('mf-theme',n)}catch(e){}cloudPush('mf-theme',n);
   };
   const els=document.querySelectorAll('.rev');
   if('IntersectionObserver' in window){
@@ -928,7 +928,7 @@ function sim(){
    +'<details class="why"><summary>Mostrar memória de cálculo</summary><pre class="memo">'+esc(memo)+'</pre></details>'
    +'<p class="note">O ICMS já está dentro do valor da operação, por isso não soma no total. O IPI é somado por fora. Simulação didática, não é apuração fiscal.</p>';
 }
-document.querySelectorAll('.sim input').forEach(i=>i.oninput=sim);sim();
+document.querySelectorAll('.sim input').forEach(i=>i.oninput=()=>{sim();setStore('mf-sim',simState())});applySim(rawGet('mf-sim'));sim();
 /* ===== glossário ===== */
 function gl(){
   const t=norm($('#gq').value.trim());
@@ -941,7 +941,8 @@ function quiz(){
   const b=$('#quizbox');
   if(qi>=QUIZ.length){
     const msg=qs===QUIZ.length?'Perfeito! Você domina o básico.':qs>=QUIZ.length-2?'Muito bem! Revise os temas que errou no mapa.':'Bom começo. Releia os painéis do mapa e tente de novo.';
-    b.innerHTML='<div class="qbar"><i style="width:100%"></i></div><div class="score">'+qs+'/'+QUIZ.length+'</div><p style="text-align:center">'+msg+'</p><div class="cta"><button class="btn main" id="qr">Refazer</button><a class="btn" href="#mapa">Voltar ao mapa</a></div>';
+    const prevQ=getStore('mf-quiz',{}),bestQ=Math.max(prevQ.best||0,qs);setStore('mf-quiz',{best:bestQ,last:qs,total:QUIZ.length});
+    b.innerHTML='<div class="qbar"><i style="width:100%"></i></div><div class="score">'+qs+'/'+QUIZ.length+'</div><p style="text-align:center">'+msg+'</p><p style="text-align:center;color:var(--muted)">Melhor resultado: '+bestQ+'/'+QUIZ.length+'</p><div class="cta"><button class="btn main" id="qr">Refazer</button><a class="btn" href="#mapa">Voltar ao mapa</a></div>';
     $('#qr').onclick=()=>{qi=0;qs=0;quiz()};return;
   }
   const q=QUIZ[qi];
@@ -958,7 +959,44 @@ quiz();
 
 /* ===== recursos ampliados: armazenamento local, assistente e checklists ===== */
 function getStore(k,fb){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(fb)?(Array.isArray(v)?v:fb):(v??fb)}catch(e){return fb}}
-function setStore(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function setStore(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}cloudPush(k,v)}
+/* ===== dados do usuário na nuvem (só com login) ===== */
+var CLOUD_KEYS=['mf-favs','mf-history','mf-check','mf-theme','mf-sim','mf-quiz'],cloudT={};
+function cloudPush(k,v){if(!window.MF_USER||!window.MF_CLOUD||CLOUD_KEYS.indexOf(k)<0)return;clearTimeout(cloudT[k]);cloudT[k]=setTimeout(function(){delete cloudT[k];window.MF_CLOUD.push(k,v).catch(function(){})},700)}
+function rawGet(k){try{const v=localStorage.getItem(k);if(v===null)return undefined;return k==='mf-theme'?v:JSON.parse(v)}catch(e){return undefined}}
+function rawSet(k,v){try{localStorage.setItem(k,k==='mf-theme'?v:JSON.stringify(v))}catch(e){}}
+function mergeKey(k,loc,cl){
+  if(cl===undefined||cl===null)return loc;if(loc===undefined||loc===null)return cl;
+  if(k==='mf-favs'||k==='mf-check')return Array.from(new Set([].concat(loc,cl)));
+  if(k==='mf-history')return Array.from(new Set([].concat(loc,cl))).slice(0,12);
+  if(k==='mf-quiz')return {best:Math.max(loc.best||0,cl.best||0),last:loc.last!=null?loc.last:cl.last,total:cl.total||loc.total};
+  return cl;
+}
+function simState(){const o={};['s_v','s_f','s_s','s_o','s_d','s_i','s_c'].forEach(id=>{o[id]=$('#'+id).value});o.s_b=$('#s_b').checked;return o}
+function applySim(o){if(!o||typeof o!=='object')return;['s_v','s_f','s_s','s_o','s_d','s_i','s_c'].forEach(id=>{if(o[id]!==undefined&&o[id]!==null&&isFinite(parseFloat(o[id])))$('#'+id).value=String(o[id])});if(typeof o.s_b==='boolean')$('#s_b').checked=o.s_b;sim()}
+function applyAll(){
+  const t=rawGet('mf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+  applySim(rawGet('mf-sim'));renderPersonal();renderChecklist();syncNote();
+}
+function syncNote(){const n=document.getElementById('syncNote');if(n)n.textContent=window.MF_USER?'Salvo na sua conta: favoritos, consultas, checklist, simulador e quiz acompanham você em qualquer aparelho.':'Entre na sua conta para salvar favoritos, histórico, checklist, simulador e quiz na nuvem. Sem login, ficam só neste navegador.'}
+document.addEventListener('mf-auth',async function(e){
+  const d=e.detail||{},u=d.user;
+  if(d.event==='SIGNED_OUT'){CLOUD_KEYS.concat(['mf-owner']).forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});applyAll();return}
+  if(!u||Object.keys(cloudT).length)return;
+  let cloud;try{cloud=await window.MF_CLOUD.pull()}catch(x){syncNote();return}
+  let owner;try{owner=localStorage.getItem('mf-owner')}catch(x){}
+  if(owner&&owner!==u.id)CLOUD_KEYS.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});
+  const same=owner===u.id;
+  CLOUD_KEYS.forEach(k=>{
+    const loc=rawGet(k),cl=cloud[k];
+    const m=same?(cl!==undefined?cl:loc):mergeKey(k,loc,cl);
+    if(m===undefined)return;
+    rawSet(k,m);
+    if(JSON.stringify(m)!==JSON.stringify(cl))window.MF_CLOUD.push(k,m).catch(function(){});
+  });
+  try{localStorage.setItem('mf-owner',u.id)}catch(x){}
+  applyAll();
+});
 function toggleFavorite(code){let a=getStore('mf-favs',[]);a=a.includes(code)?a.filter(x=>x!==code):[code,...a];setStore('mf-favs',a);renderPersonal()}
 function pushHistory(code){let a=getStore('mf-history',[]).filter(x=>x!==code);a.unshift(code);setStore('mf-history',a.slice(0,12));renderPersonal()}
 function renderPersonal(){
@@ -1110,7 +1148,7 @@ function compare(){
 }
 $('#cmpGo').onclick=compare;
 ['cmp1','cmp2'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter')compare()}));
-renderPersonal();renderChecklist();
+renderPersonal();renderChecklist();syncNote();
 
 </script><script src="../assets/config.js"></script>
 <script src="../assets/auth.js" defer></script>
