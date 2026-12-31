@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fiscalea | Central de Consulta</title>
+<meta name="description" content="Central de consulta e aprendizagem fiscal: CFOP, classificação de operações, documentos fiscais, simuladores didáticos, checklists e legislação.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#060A15;--bg2:#0B1224;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.12);
+  --fg:#EAF0FF;--muted:#9AA9C7;--glow:.55;--on:#060A15;
+  --a1:#22D3EE;--a2:#8B5CF6;--a3:#F43F5E;
+  --f-head:"Space Grotesk",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --shadow:0 20px 60px rgba(0,0,0,.45);color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F3F6FC;--bg2:#E9EEF8;--card:rgba(255,255,255,.8);--card2:#fff;--line:rgba(15,25,50,.14);
+  --fg:#0E1B33;--muted:#4C5C79;--glow:.25;--on:#fff;--shadow:0 20px 50px rgba(30,50,100,.16);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--a1);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+.ct{color:color-mix(in srgb,var(--c) 100%,transparent)}
+:root[data-theme="light"] .ct{color:color-mix(in srgb,var(--c) 62%,#000)}
+/* fundo */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.bgfx i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:calc(var(--glow)*.55);animation:drift 22s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){background:var(--a2);left:-15vmax;top:-20vmax}
+.bgfx i:nth-child(2){background:var(--a1);right:-20vmax;top:10vmax;animation-delay:-7s}
+.bgfx i:nth-child(3){background:var(--a3);left:20vmax;bottom:-35vmax;animation-delay:-13s;opacity:calc(var(--glow)*.35)}
+.bgfx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 20%,#000 10%,transparent 70%);opacity:.5}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+/* nav lateral */
+.nav{position:fixed;inset:0 auto 0 0;width:248px;height:100vh;z-index:30;overflow-y:auto;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 92%,transparent);border-right:1px solid var(--line);padding:22px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+.nav .wrap{display:flex;flex-direction:column;align-items:stretch;gap:24px;height:100%;padding:0 4px}
+.logo{font:700 18px var(--f-head);display:flex;align-items:center;gap:9px;text-decoration:none;flex:none;padding:0 8px}
+.logo .brand-mark{display:block;flex:none;width:30px;height:30px;border-radius:9px}
+.theme-label{font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 8px;margin-top:2px}
+.theme-switcher{display:flex;align-items:center;gap:3px;width:max-content;margin:0 4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.theme-btn{display:grid;place-items:center;flex:none;width:36px;height:34px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);transition:background .18s,color .18s,box-shadow .18s}
+.theme-btn svg{width:18px;height:18px;flex:none}
+.theme-btn[aria-pressed="true"]{background:var(--card2);color:var(--fg);border-color:var(--line);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.links{display:flex;flex-direction:column;align-items:stretch;gap:5px;overflow:visible;scrollbar-width:none;flex:1;justify-content:center;margin:0}
+.links a{display:block;padding:10px 13px;border-radius:10px;text-decoration:none;font-size:14px;color:var(--muted);white-space:nowrap;transition:.2s;text-align:left}
+.links a:hover{background:var(--card2);color:var(--fg)}
+#mf-login{align-self:stretch;margin:0 4px;max-width:calc(100% - 8px)!important;text-align:center}
+body{margin-left:248px}
+@media(max-width:700px){.nav{width:210px;padding-inline:10px}.nav .wrap{padding:0 2px}body{margin-left:210px}.links a{font-size:13px;padding:9px 10px}}
+@media(max-width:480px){.nav{width:178px;padding-inline:8px}.nav .wrap{gap:18px}body{margin-left:178px}.logo{font-size:16px}.links a{font-size:12px;padding:8px}}
+/* hero */
+.hero{padding-block:clamp(48px,9vw,110px) 40px;text-align:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 12px #4ADE80;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1{font:700 clamp(38px,8vw,92px)/1 var(--f-head);letter-spacing:-.03em;margin:22px auto 18px;max-width:14ch;text-wrap:balance}
+.grad{background:linear-gradient(100deg,var(--a1),var(--a2) 45%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+.hero p.lead{max-width:62ch;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);transition:.2s}
+.btn:hover{transform:translateY(-2px);background:var(--card2)}
+.btn.main{background:linear-gradient(110deg,var(--a2),var(--a1));color:#fff;border:0;box-shadow:0 10px 30px color-mix(in srgb,var(--a2) 50%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:46px}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+.stat b{display:block;font:700 34px/1 var(--f-head);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+/* seções */
+section.blk{padding-block:clamp(44px,7vw,84px)}
+.eyebrow{font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a1)}
+h2.t{font:700 clamp(28px,4.6vw,48px)/1.1 var(--f-head);letter-spacing:-.02em;margin:10px 0 12px;text-wrap:balance}
+.sub{color:var(--muted);max-width:66ch;margin:0 0 28px}
+.panel{border:1px solid var(--line);background:var(--card);border-radius:26px;backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+/* mapa */
+.mm{position:relative;margin-top:8px;padding:12px}
+.mm .orbit{position:relative;width:100%;aspect-ratio:1200/760}
+.mm svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mm svg.ln path{vector-effect:non-scaling-stroke;fill:none;stroke-width:2;stroke-dasharray:6 8;animation:flow 1.6s linear infinite;opacity:.55;transition:.2s}
+.mm svg.ln path.on{opacity:1;stroke-width:3.5}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(130px,17vw,200px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;
+  background:radial-gradient(circle at 30% 25%,var(--a1),var(--a2) 55%,#2a0f5e);color:#fff;box-shadow:0 0 80px color-mix(in srgb,var(--a2) 70%,transparent)}
+.core::before,.core::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--a2);opacity:.5;animation:ping 3.2s ease-out infinite}
+.core::after{animation-delay:1.6s}
+@keyframes ping{to{inset:-60px;opacity:0}}
+.core b{font:700 clamp(22px,3.2vw,36px) var(--f-head);letter-spacing:.02em}
+.core small{font-size:clamp(10px,1.2vw,12px);opacity:.9}
+.node{position:absolute;transform:translate(-50%,-50%);width:clamp(132px,15.5vw,184px);display:flex;gap:10px;align-items:center;text-align:left;padding:9px 11px;
+  border-radius:18px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(8px);transition:transform .2s,box-shadow .2s}
+:root[data-theme="light"] .node{background:#fff}
+.node:hover,.node:focus-visible{transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent),0 12px 40px color-mix(in srgb,var(--c) 45%,transparent);z-index:3}
+.ico{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff}
+.ico svg{width:21px;height:21px}
+.node b{display:block;font:600 13.5px/1.15 var(--f-head)}
+.node small{display:block;color:var(--muted);font-size:11px;line-height:1.25;margin-top:2px}
+.hintbar{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--muted);font-size:13px;padding:10px 0 4px}
+@media (max-width:1000px){
+  .mm .orbit{aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .mm svg.ln{display:none}
+  .core{position:static;transform:none;grid-column:1/-1;width:100%;aspect-ratio:auto;border-radius:20px;padding:16px}
+  .core::before,.core::after{display:none}
+  .node{position:static;transform:none!important;width:auto}
+}
+/* CFOP */
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.search{flex:1;min-width:230px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--fg);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fchip{border:1.5px solid var(--c);color:var(--fg);border-radius:999px;padding:7px 14px;font:600 13px var(--f-head);background:transparent;transition:.15s}
+.fchip[aria-pressed="true"]{background:var(--c);color:#06101f}
+.ginfo{color:var(--muted);margin:0 0 14px;font-size:14.5px;min-height:1.6em}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cc{position:relative;text-align:left;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:14px 14px 14px 18px;min-width:0;overflow:hidden;transition:.18s}
+.cc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.cc:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 14px 34px color-mix(in srgb,var(--c) 30%,transparent)}
+.cc code{font:700 20px var(--f-mono);display:block}
+.cc span{display:block;font-size:13.5px;margin-top:4px;color:var(--fg);overflow-wrap:anywhere}
+.cc em{display:inline-block;margin-top:8px;font-style:normal;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.more{margin:18px auto 0;display:block}
+.dec{margin-top:26px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px}
+.dec h3{font:700 22px var(--f-head);margin:0 0 6px}
+.dec p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.dec input{width:100%;font:700 30px var(--f-mono);letter-spacing:.08em;text-align:center;background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.dout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dbox{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card2);min-width:0}
+.dbox b{display:block;font:700 26px var(--f-mono);color:var(--c,var(--a1))}
+.dbox small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.ddesc{grid-column:1/-1;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--a2) 16%,transparent);font-size:14.5px}
+@media (max-width:820px){.dec{grid-template-columns:1fr}.dout{grid-template-columns:repeat(2,1fr)}}
+/* fluxo */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
+.step{position:relative;text-align:left;border-radius:20px;border:1px solid var(--line);background:var(--card);padding:18px 16px 16px;transition:.2s;min-width:0}
+.step:hover,.step[aria-expanded="true"]{border-color:var(--c);box-shadow:0 14px 40px color-mix(in srgb,var(--c) 30%,transparent);transform:translateY(-3px)}
+.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#06101f;font:700 15px var(--f-mono);margin-bottom:10px}
+.step b{display:block;font:600 16px/1.25 var(--f-head)}
+.step small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.step .more2{display:none;margin-top:10px;font-size:13.5px;border-top:1px dashed var(--line);padding-top:10px}
+.step[aria-expanded="true"] .more2{display:block}
+.tag{display:inline-block;font:600 10.5px var(--f-mono);letter-spacing:.06em;border:1px solid var(--c);color:var(--fg);border-radius:6px;padding:1px 7px;margin:2px 4px 0 0}
+/* simulador */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;overflow:hidden}
+.sim .in,.sim .out{padding:26px}
+.sim .out{background:linear-gradient(160deg,color-mix(in srgb,var(--a2) 28%,transparent),color-mix(in srgb,var(--a1) 14%,transparent))}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.fld input[type=number]{width:100%;font:600 18px var(--f-mono);padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:4px 0 6px}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--a2);flex:none}
+.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.row span{color:var(--muted)}
+.row b{font-family:var(--f-mono)}
+.row.big{border:0;padding-top:16px;align-items:baseline}
+.row.big b{font-size:clamp(26px,4vw,38px);font-family:var(--f-head)}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+@media (max-width:820px){.sim{grid-template-columns:1fr}}
+/* glossário + quiz */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.term{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px 15px;min-width:0}
+.term b{font:700 16px var(--f-mono);color:var(--a1)}
+.term small{display:block;font-weight:600;font-size:13px;margin:1px 0 4px}
+.term p{margin:0;font-size:13.5px;color:var(--muted)}
+.quiz{padding:26px;max-width:820px;margin-inline:auto}
+.qbar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .3s}
+.qq{font:600 clamp(19px,3vw,24px)/1.3 var(--f-head);margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card2);border-radius:14px;padding:13px 16px;margin-bottom:10px;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--a1);transform:translateX(3px)}
+.opt.ok{border-color:#4ADE80;background:rgba(74,222,128,.16)}
+.opt.no{border-color:#F43F5E;background:rgba(244,63,94,.16)}
+.exp{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--card2);font-size:14.5px}
+.score{font:700 56px var(--f-head);text-align:center;margin:6px 0}
+/* modal */
+.veil{position:fixed;inset:0;z-index:50;background:rgba(3,6,14,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal{width:min(880px,100%);max-height:min(88vh,100%);display:flex;flex-direction:column;border-radius:28px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));
+  background:var(--bg2);box-shadow:0 30px 100px color-mix(in srgb,var(--c) 35%,transparent);animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(24px) scale(.96);opacity:0}}
+.mh{display:flex;gap:16px;align-items:center;padding:20px 22px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 38%,transparent),transparent 70%);border-bottom:1px solid var(--line)}
+.mh .ico{width:56px;height:56px;border-radius:16px}.mh .ico svg{width:30px;height:30px}
+.mh small{font:600 11.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.mh h3{font:700 clamp(22px,3.4vw,30px)/1.1 var(--f-head);margin:2px 0 0}
+.x{margin-left:auto;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;flex:none}
+.tabs{display:flex;gap:4px;padding:10px 16px 0;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tab{padding:10px 16px;border-radius:12px 12px 0 0;font:600 14px var(--f-head);color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--c);background:var(--card)}
+.mb{padding:20px 24px 8px;overflow-y:auto;flex:1}
+.mb h4{font:700 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;margin:22px 0 8px}
+.mb h4:first-child{margin-top:0}
+.mb p{margin:0 0 12px}
+.mb ul,.mb ol{margin:0 0 12px;padding-left:22px;display:grid;gap:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.fact{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px}
+.fact b{display:block;font:700 26px/1.1 var(--f-head);color:var(--c)}
+:root[data-theme="light"] .fact b{color:color-mix(in srgb,var(--c) 62%,#000)}
+.fact span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block;margin-top:3px}
+.tw{overflow-x:auto;margin-bottom:12px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:600 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--card)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.call{border-radius:16px;padding:14px 16px;margin:12px 0;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--card)}
+.call b{display:block;font:700 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.call.bad{border-left-color:#F43F5E}
+.call.tip{border-left-color:#4ADE80}
+.mf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);background:var(--card)}
+.rel{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.rel button{border:1px solid var(--c);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
+.rel button:hover{background:color-mix(in srgb,var(--c) 25%,transparent)}
+.nv{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:18px}
+footer{border-top:1px solid var(--line);padding-block:34px calc(34px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:13.5px}
+footer b{color:var(--fg)}
+.js .rev{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.js .rev.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rev{opacity:1;transform:none}}
+
+
+/* ===== v1: selos, botões e tabelas ===== */
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--f-mono);letter-spacing:.04em;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:var(--card)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bc,#94A3B8)}
+.b-of{--bc:#4ADE80}.b-did{--bc:#38BDF8}.b-ex{--bc:#FFC53D}.b-uf{--bc:#A58BFF}.b-pend{--bc:#F43F5E}
+.fld[hidden],[hidden]{display:none!important}
+.mini-btn{border:1px solid var(--line);background:var(--card2);padding:6px 11px;border-radius:10px;font-size:13px;flex:none}
+.mini-btn:hover{border-color:var(--a1)}
+.mini-x{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-size:18px;flex:none}
+.cmp-t td:first-child{white-space:normal;font-family:var(--f-body);color:var(--muted);font-weight:600;width:24%}
+.cmp-t td{font-size:13.5px}
+.cand{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:5px solid var(--c,var(--a1));background:var(--card2);border-radius:14px;padding:12px 14px;margin:8px 0}
+.cand code{font:700 19px var(--f-mono);flex:none;min-width:64px}
+.cand p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.cand .mini-btn{margin-left:auto}
+details.why{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px}
+details.why summary{cursor:pointer;font-weight:600}
+.memo{font:500 12.5px/1.6 var(--f-mono);white-space:pre-wrap;margin:8px 0 0;color:var(--fg)}
+.step .more2,.step .more2 span.tags{display:none}
+.step[aria-expanded="true"] .more2{display:block}.step .more2 span.tags{display:block;margin-top:6px}
+@media (max-width:899px){.links{mask-image:linear-gradient(90deg,#000 82%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent)}}
+/* ===== módulos ampliados ===== */
+.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.module-card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:17px;min-width:0}
+.module-card h3{font:700 18px var(--f-head);margin:0 0 7px}.module-card p{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.module-card .btn{padding:9px 13px;font-size:13px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.fld select,.fld textarea,.fld input[type=text],.fld input[type=search],.fld input[type=number]{width:100%;font:inherit;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg)}
+.result-panel{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;margin-top:14px}
+.result-panel h3{margin:0 0 8px;font:700 19px var(--f-head)}
+.mini-list{display:grid;gap:8px}.mini-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--card);padding:11px 13px;border-radius:13px}
+.mini-item input{accent-color:var(--a2);width:18px;height:18px;margin-top:3px;flex:none}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.timeline article{border:1px solid var(--line);border-top:4px solid var(--a2);border-radius:15px;background:var(--card);padding:14px}
+.timeline b{font:700 20px var(--f-head);display:block}.timeline p{font-size:13px;color:var(--muted);margin:6px 0 0}
+.status-note{font-size:12px;color:var(--muted);padding:10px 12px;border-left:3px solid var(--a1);background:var(--card);border-radius:8px}
+.action-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.action-row button{border:1px solid var(--line);background:var(--card2);padding:8px 12px;border-radius:10px;font-size:13px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}.kpi b{font:700 25px var(--f-head);display:block}.kpi span{font-size:12px;color:var(--muted)}
+@media(max-width:620px){.form-grid{grid-template-columns:1fr}.module-card{padding:14px}}
+
+</style>
+</head><body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav" aria-label="Principal"><div class="wrap">
+  <a class="logo" href="#topo"><svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Símbolo Fiscalea"><defs><linearGradient id="fiscaleaLogoGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#fiscaleaLogoGradient)"/><path d="M23 47V19h21M23 33h14" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="33" r="4.4" fill="#fff"/></svg><span>Fiscalea</span></a>
+  <div class="links"><a href="#mapa">Mapa</a><a href="#cfop">CFOP</a><a href="#fluxo">Fluxo da NF-e</a><a href="#simulador">Simulador</a><a href="#glossario">Glossário</a><a href="#assistente">Assistente</a><a href="#ferramentas">Ferramentas</a><a href="#reforma">Reforma</a><a href="#favoritos">Favoritos</a><a href="#quiz">Quiz</a></div>
+  <div class="theme-label">Aparência</div>
+  <div class="theme-switcher" role="group" aria-label="Escolher aparência">
+    <button class="theme-btn" id="theme" type="button" data-theme-choice="system" aria-pressed="false" aria-label="Acompanhar aparência do sistema" title="Acompanhar sistema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button>
+    <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Usar modo escuro" title="Modo escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
+    <button class="theme-btn" type="button" data-theme-choice="light" aria-pressed="false" aria-label="Usar modo claro" title="Modo claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42 1.42"/></svg></button>
+  </div>
+  <div id="mf-login"></div>
+</div></nav>
+<header class="hero wrap" id="topo">
+  <span class="pill"><i></i>Guia visual e interativo de rotinas fiscais</span>
+  <h1>Entenda o <span class="grad">universo fiscal</span> em um clique</h1>
+  <p class="lead">CFOP, ICMS, IPI, CT-e, CC-e, natureza da operação e muito mais. Clique nos balões do mapa, explore os códigos, siga o caminho de uma nota fiscal e teste seu conhecimento.</p>
+  <div class="cta"><a class="btn main" href="#mapa">Explorar o mapa</a><a class="btn" href="#cfop">Buscar um CFOP</a><a class="btn" href="#simulador">Simular uma nota</a></div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+<section class="blk wrap rev" id="mapa">
+  <span class="eyebrow">Mapa mental</span>
+  <h2 class="t">12 temas, um só mapa</h2>
+  <p class="sub">Cada balão abre um painel com resumo, detalhes, exemplo prático e os erros mais comuns. Use as setas do painel para navegar de um tema ao próximo.</p>
+  <div class="panel mm"><div class="orbit" id="orbit"></div><div class="hintbar">Toque ou clique em um balão para abrir os detalhes</div></div>
+</section>
+<section class="blk wrap rev" id="cfop">
+  <span class="eyebrow">Explorador de CFOP</span>
+  <h2 class="t">Catálogo de CFOP com explicação</h2>
+  <p class="sub">Seleção de <b id="cfn">0</b> códigos de uso frequente. As descrições seguem a tabela oficial (Anexo do Convênio s/nº de 15/12/1970, com redação do Ajuste SINIEF 07/01 e alterações). <b>A lista não é a tabela completa</b>: se um código não aparecer, consulte a tabela oficial. A busca aceita palavras sem acento e códigos com ou sem ponto.</p>
+  <div class="tools"><input class="search" id="q" type="search" placeholder="Buscar: 5.102, devolução, conserto, frete..." aria-label="Buscar CFOP"></div>
+  <div class="chips" id="gchips"></div>
+  <p class="ginfo" id="ginfo"></p>
+  <div class="cgrid" id="cgrid"></div>
+  <button class="btn more" id="more" hidden>Mostrar mais códigos</button>
+  <div class="panel dec">
+    <div><h3>Decodificador de CFOP</h3><p>Digite um código de 4 dígitos. O 1º dígito indica sentido e origem/destino; a <b>faixa</b> formada pelo 2º e 3º dígitos indica a família da operação na tabela oficial. Ler só o 2º dígito leva a erro: 5.25x é venda de energia elétrica, não devolução.</p>
+      <input id="dec" inputmode="numeric" maxlength="5" placeholder="6102" aria-label="Código CFOP para decodificar" value="6102"></div>
+    <div class="dout" id="dout"></div>
+  </div>
+</section>
+<section class="blk wrap rev" id="fluxo">
+  <span class="eyebrow">Fluxo da NF-e</span>
+  <h2 class="t">Da venda ao pós-emissão</h2>
+  <p class="sub">Clique em cada etapa para ver o que acontece e onde CFOP, impostos, CT-e e CC-e entram.</p>
+  <div class="flow" id="flow"></div>
+</section>
+<section class="blk wrap rev" id="simulador">
+  <span class="eyebrow">Simulador</span>
+  <h2 class="t">Monte os valores de uma nota</h2>
+  <p class="sub">Preencha os campos e veja IPI, base e valor do ICMS e total da nota, com a memória de cálculo. É uma estimativa didática para operação com ICMS próprio e IPI. Não considera ST, DIFAL, benefícios, reduções de base nem regras específicas da UF. Não é apuração fiscal.</p>
+  <div class="panel sim">
+    <div class="in">
+      <label class="fld"><span>Valor dos produtos (R$)</span><input type="number" id="s_v" value="10000" min="0" step="0.01"></label>
+      <label class="fld"><span>Frete cobrado na nota (R$)</span><input type="number" id="s_f" value="500" min="0" step="0.01"></label>
+      <div class="two"><label class="fld"><span>Seguro (R$)</span><input type="number" id="s_s" value="0" min="0" step="0.01"></label>
+      <label class="fld"><span>Outras despesas acessórias (R$)</span><input type="number" id="s_o" value="0" min="0" step="0.01"></label></div>
+      <label class="fld"><span>Desconto incondicional (R$)</span><input type="number" id="s_d" value="0" min="0" step="0.01"></label>
+      <div class="two"><label class="fld"><span>Alíquota de IPI (%)</span><input type="number" id="s_i" value="10" min="0" step="0.01"></label>
+      <label class="fld"><span>Alíquota de ICMS (%)</span><input type="number" id="s_c" value="12" min="0" step="0.01"></label></div>
+      <label class="ck"><input type="checkbox" id="s_b"><span>Incluir o IPI na base do ICMS. Pela CF, art. 155, §2º, XI, o IPI fica <b>fora</b> da base somente quando a operação é entre contribuintes, o produto se destina a industrialização ou comercialização e a operação é fato gerador dos dois impostos. Em venda a não contribuinte, consumidor final ou para uso e consumo ou ativo, marque esta opção.</span></label>
+    </div>
+    <div class="out" id="sout"></div>
+  </div>
+</section>
+<section class="blk wrap rev" id="glossario">
+  <span class="eyebrow">Glossário</span>
+  <h2 class="t">Siglas sem mistério</h2>
+  <input class="search" id="gq" type="search" placeholder="Filtrar siglas (NCM, CST, DANFE, CBS...)" aria-label="Filtrar glossário" style="width:100%;max-width:420px">
+  <div class="gl" id="gl"></div>
+</section>
+<section class="blk wrap rev" id="quiz">
+  <span class="eyebrow">Quiz</span>
+  <h2 class="t">Teste o que você aprendeu</h2>
+  <div class="panel quiz" id="quizbox"></div>
+</section>
+
+<section class="blk wrap rev" id="assistente">
+  <span class="eyebrow">Assistente de classificação</span><h2 class="t">Encontre o caminho para classificar a operação</h2>
+  <p class="sub">Responda às perguntas. As próximas perguntas aparecem conforme a operação, e os CFOPs candidatos vêm da mesma base do explorador. É uma orientação inicial e não substitui a análise do documento e da legislação aplicável.</p>
+  <div class="panel" style="padding:22px">
+   <div class="form-grid" id="a_form">
+    <label class="fld"><span>1. Qual é a operação?</span><select id="a_tipo"><option value="compra">Compra / entrada de mercadoria</option><option value="venda">Venda / saída de mercadoria</option><option value="devolucao">Devolução</option><option value="transferencia">Transferência entre estabelecimentos</option><option value="remessa">Remessa ou retorno (conserto, demonstração, consignação…)</option><option value="servico">Transporte (prestação ou aquisição)</option><option value="importacao">Importação</option><option value="exportacao">Exportação</option></select></label>
+    <label class="fld"><span>2. Onde está a outra parte?</span><select id="a_dest"><option value="na">Selecione…</option><option value="interna">No mesmo estado</option><option value="interestadual">Em outro estado</option><option value="exterior">No exterior</option></select></label>
+    <label class="fld" data-show="devolucao"><span>Quem devolve?</span><select id="a_dev"><option value="na">Selecione…</option><option value="compra">Eu devolvo ao fornecedor (devolução de compra)</option><option value="venda">O cliente me devolve (devolução de venda)</option></select></label>
+    <label class="fld" data-show="compra devolucao:compra importacao"><span>Finalidade da mercadoria na compra</span><select id="a_final"><option value="na">Selecione…</option><option value="revenda">Revenda (comercialização)</option><option value="industrializacao">Industrialização ou produção rural</option><option value="uso">Uso e consumo</option><option value="ativo">Ativo imobilizado</option></select></label>
+    <label class="fld" data-show="venda devolucao:venda transferencia exportacao"><span>O que está saindo?</span><select id="a_origem"><option value="na">Selecione…</option><option value="propria">Produto de fabricação própria</option><option value="terceiros">Mercadoria adquirida de terceiros</option><option value="ativo">Bem do ativo imobilizado</option><option value="uso">Material de uso e consumo</option></select></label>
+    <label class="fld" data-show="remessa"><span>Tipo de remessa ou retorno</span><select id="a_rem"><option value="na">Selecione…</option><option value="conserto">Envio para conserto ou reparo</option><option value="ret_conserto">Devolução de bem que recebi para conserto</option><option value="demo">Envio para demonstração, mostruário ou treinamento</option><option value="ret_demo">Devolução de bem que recebi para demonstração</option><option value="consig">Envio em consignação</option><option value="ret_consig">Devolução de mercadoria que recebi em consignação</option><option value="bonif">Bonificação, doação ou brinde</option><option value="amostra">Amostra grátis</option><option value="comodato">Comodato</option><option value="indust">Envio para industrialização por encomenda</option><option value="armazem">Envio para armazém geral ou depósito fechado</option><option value="feira">Exposição ou feira</option></select></label>
+    <label class="fld" data-show="servico"><span>Você presta ou contrata o frete?</span><select id="a_serv"><option value="na">Selecione…</option><option value="presto">Presto o serviço (sou transportador)</option><option value="contrato">Contrato o serviço (tomador)</option></select></label>
+    <label class="fld" data-show="servico"><span>Quem é o tomador do frete?</span><select id="a_tom"><option value="na">Selecione…</option><option value="industrial">Estabelecimento industrial</option><option value="comercial">Estabelecimento comercial</option><option value="nao">Não contribuinte / pessoa física</option><option value="outro">Outro (transportador, energia, comunicação, produtor rural, substituto)</option></select></label>
+    <label class="fld" data-show="compra venda devolucao"><span>Há substituição tributária (ICMS-ST)?</span><select id="a_st"><option value="nsei">Não sei</option><option value="nao">Não</option><option value="subst">Sim, retenho como substituto</option><option value="retido">Sim, o ICMS-ST já foi retido antes</option></select></label>
+    <label class="fld" data-show="venda"><span>O destinatário é contribuinte do ICMS?</span><select id="a_contrib"><option value="nsei">Não sei</option><option value="sim">Sim</option><option value="nao">Não (consumidor final não contribuinte)</option></select></label>
+    <label class="fld"><span>Regime tributário do emitente</span><select id="a_regime"><option value="nsei">Não sei</option><option value="normal">Regime normal (Lucro Real ou Presumido)</option><option value="simples">Simples Nacional</option><option value="mei">MEI</option></select></label>
+   </div>
+   <div class="action-row"><button class="btn main" id="a_go">Gerar orientação</button><button class="btn" id="a_reset">Recomeçar</button></div>
+   <div id="a_result" class="result-panel" aria-live="polite"><p class="ginfo">Os CFOPs candidatos e as conferências aparecerão aqui.</p></div>
+  </div>
+</section>
+<section class="blk wrap rev" id="ferramentas">
+ <span class="eyebrow">Ferramentas de rotina</span><h2 class="t">Comparação, cadastros e documentos</h2>
+ <div class="module-grid">
+  <article class="module-card"><h3>Comparador de CFOP</h3><p>Compare dois códigos cadastrados e veja lado a lado sentido, destino, família, descrição oficial, uso e cuidados.</p><label class="fld"><span>Primeiro CFOP</span><input id="cmp1" value="5.102" maxlength="5"></label><label class="fld"><span>Segundo CFOP</span><input id="cmp2" value="6.102" maxlength="5"></label><button class="btn main" id="cmpGo">Comparar</button><div id="cmpOut" aria-live="polite"></div></article>
+  <article class="module-card"><h3>CST e CSOSN</h3><p>Entenda a função dos códigos de situação tributária. A escolha depende do tributo, operação, regime e regras vigentes.</p><div class="status-note">CST e CSOSN não são intercambiáveis. Confirme o enquadramento no leiaute e na legislação aplicáveis ao documento.</div><div class="action-row"><a class="btn" href="https://www.confaz.fazenda.gov.br/legislacao/ajustes" target="_blank" rel="noopener">Ajustes SINIEF / CONFAZ ↗</a><a class="btn" href="https://www.nfe.fazenda.gov.br/portal/" target="_blank" rel="noopener">Portal NF-e ↗</a></div></article>
+  <article class="module-card"><h3>Consulta de NCM</h3><p>Use a consulta oficial para validar a classificação fiscal. A descrição comercial, sozinha, não determina o NCM.</p><div class="status-note">Tenha em mãos composição, função, aplicação, processo de fabricação e características técnicas do produto.</div><div class="action-row"><a class="btn main" href="https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias" target="_blank" rel="noopener">Classificação fiscal — Receita ↗</a><a class="btn" href="https://portalunico.siscomex.gov.br/" target="_blank" rel="noopener">Portal Siscomex ↗</a></div></article>
+  <article class="module-card"><h3>Documentos fiscais</h3><p>Atalhos para documentação técnica, notas e manuais oficiais.</p><div class="action-row"><a class="btn" href="https://www.nfe.fazenda.gov.br/portal/" target="_blank" rel="noopener">NF-e / NFC-e ↗</a><a class="btn" href="https://www.cte.fazenda.gov.br/portal/" target="_blank" rel="noopener">CT-e ↗</a><a class="btn" href="https://dfe-portal.svrs.rs.gov.br/Mdfe" target="_blank" rel="noopener">MDF-e (SVRS) ↗</a></div></article>
+ </div>
+ <div class="panel" style="padding:20px;margin-top:14px"><h3 style="margin-top:0">Checklist de conferência antes de emitir</h3><p class="sub">Marque os itens concluídos. O progresso fica salvo neste navegador e, se você estiver logado, na sua conta.</p><div id="checklist" class="mini-list"></div><div class="kpi-grid"><div class="kpi"><b id="checkCount">0/8</b><span>itens concluídos</span></div><div class="kpi"><b id="checkPct">0%</b><span>progresso</span></div></div><button class="btn" id="checkReset">Limpar checklist</button></div>
+</section>
+<section class="blk wrap rev" id="reforma">
+ <span class="eyebrow">Reforma tributária</span><h2 class="t">Acompanhe a transição com fontes oficiais</h2>
+ <p class="sub">Painel de estudo com <b>data de referência: novembro de 2026</b>. O cronograma e as obrigações mudam por leis, atos conjuntos e notas técnicas. Confira sempre a versão vigente antes de parametrizar sistemas.</p>
+ <div class="badges"><span class="badge b-of">Vigente: regra legal em vigor</span><span class="badge b-did">Teste: período de calibração</span><span class="badge b-uf">Transição: substituição gradual</span><span class="badge b-pend">Pendente: depende de ato técnico ou proposta em tramitação</span></div>
+ <div class="timeline">
+  <article style="border-top-color:#38BDF8"><b>2026</b><span class="badge b-did">Teste</span><p>CBS de 0,9% e IBS de 0,1% destacados nos documentos para calibração (LC 214/2025). Os campos de IBS e CBS na NF-e e na NFC-e são obrigação legal desde 01/01/2026.</p><p><span class="badge b-pend">Pendente</span> A rejeição automática de notas sem o grupo IBS/CBS teve o cronograma alterado mais de uma vez: a NT 2025.002-RTC v1.40 previa 03/08/2026; o Ato Técnico Conjunto CGIBS/RFB nº 1/2026 adiou as regras de validação; o Ato Conjunto RFB/CGIBS nº 4/2026 trouxe novo cronograma, com 01/12/2026 para outros documentos (NFS-e e outros) e 01/01/2027 para o Simples Nacional, Duimp e operações monofásicas.</p></article>
+  <article style="border-top-color:#4ADE80"><b>2027–2028</b><span class="badge b-of">Vigente (LC 214/2025)</span><p>CBS passa a ser cobrada e PIS e Cofins são extintos. IBS a 0,1% (0,05% estadual + 0,05% municipal). IPI reduzido a zero, exceto para produtos também industrializados na Zona Franca de Manaus. Início do Imposto Seletivo.</p><p><span class="badge b-pend">Pendente</span> Há PEC em tramitação propondo manter o IPI temporariamente em janeiro de 2027 e iniciar o Imposto Seletivo no mês seguinte. Enquanto não aprovada, não altera a regra vigente.</p></article>
+  <article style="border-top-color:#A58BFF"><b>2029–2032</b><span class="badge b-uf">Transição</span><p>ICMS e ISS reduzidos gradualmente e IBS aumentado na mesma proporção. IBS equivalente a 10% (2029), 20% (2030), 30% (2031) e 40% (2032) da carga de ICMS e ISS.</p></article>
+  <article style="border-top-color:#C6F135"><b>2033</b><span class="badge b-uf">Transição concluída</span><p>ICMS e ISS extintos. Passam a vigorar apenas CBS, IBS e Imposto Seletivo sobre o consumo.</p></article>
+ </div>
+ <div class="action-row"><a class="btn main" href="https://www.gov.br/receitafederal/pt-br/assuntos/reforma-tributaria" target="_blank" rel="noopener">Receita Federal — Reforma ↗</a><a class="btn" href="https://www.nfe.fazenda.gov.br/portal/" target="_blank" rel="noopener">Notas técnicas NF-e ↗</a><a class="btn" href="https://www.confaz.fazenda.gov.br/" target="_blank" rel="noopener">CONFAZ ↗</a></div>
+ <p class="status-note" style="margin-top:14px">Fontes da revisão: EC 132/2023; LC 214/2025; NT 2025.002-RTC (v1.40, 20/05/2026); Ato Técnico Conjunto CGIBS/RFB nº 1/2026; Ato Conjunto RFB/CGIBS nº 4/2026; NT 2026.004 (CNPJ alfanumérico). Não use este resumo como calendário operacional: valide os leiautes e atos mais recentes no Portal da NF-e.</p>
+</section>
+<section class="blk wrap rev" id="favoritos">
+ <span class="eyebrow">Minha rotina</span><h2 class="t">Favoritos e histórico de consulta</h2><p class="sub">Seus favoritos e consultas ficam salvos apenas neste navegador e não são enviados a servidor. Não registre dados de clientes ou de documentos fiscais.</p>
+ <p class="ginfo" id="syncNote" style="margin:0 0 12px"></p><div class="module-grid"><div class="module-card"><h3>CFOPs favoritos</h3><div id="favList" class="mini-list"><p class="ginfo">Nenhum favorito salvo.</p></div></div><div class="module-card"><h3>Consultas recentes</h3><div id="historyList" class="mini-list"><p class="ginfo">Nenhuma consulta recente.</p></div><button class="btn" id="historyClear">Limpar histórico</button></div></div>
+</section>
+
+</main>
+<footer><div class="wrap"><p style="margin:0 0 12px;font-size:14.5px;color:var(--fg)"><b>&copy; 2026 Luiz Guilherme Ramos Lemos.</b> Todos os direitos reservados.</p><b>Material didático — v1, conteúdo revisado com data de referência de novembro de 2026.</b> Este arquivo não substitui consulta à legislação, orientação profissional ou validação do cadastro fiscal. Os CFOPs são uma seleção com descrição oficial, não a tabela completa, e os exemplos são ilustrativos. Alíquotas, prazos, benefícios, CST/CSOSN, NCM e obrigações variam conforme operação, produto, UF, regime e data. Confirme em fontes oficiais e registre a data da validação.</div></footer>
+<div id="layer"></div>
+<script>
+document.documentElement.classList.add('js');
+const ICONS={
+ cfop:'<path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+ natop:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+ natnf:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5"/>',
+ oper:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+ nfe:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+ cst:'<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/>',
+ icms:'<path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>',
+ ipi:'<path d="M3 20V9l6 4V9l6 4V5h3v15zM3 20h18"/>',
+ cte:'<path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+ cce:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+ eventos:'<circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/>',
+ reforma:'<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0z"/>'
+};
+const TOPICS=[
+{id:'cfop',label:'CFOP',sub:'O código da operação',tag:'Classificação',c:'#4F8BFF',
+ lead:'CFOP é o Código Fiscal de Operações e Prestações. São 4 dígitos informados em cada item da nota e dizem à SEFAZ, ao fisco e ao seu contador o que aconteceu: venda, compra, devolução, remessa, transferência, frete e outros casos.',
+ facts:[['4','dígitos por código'],['1º dígito','mostra sentido e destino'],['Por item','cada produto tem o seu'],['SPED','alimenta a escrituração']],
+ tip:'Comece pelo primeiro dígito: 1, 2 e 3 são entradas; 5, 6 e 7 são saídas. Depois identifique a família pela faixa do 2º e 3º dígitos e confira a descrição oficial.',
+ det:[
+  {h:'1º dígito: sentido e destino',table:{head:['Dígito','Significado'],rows:[['1','Entrada, dentro do estado'],['2','Entrada, de outro estado'],['3','Entrada, do exterior'],['5','Saída, dentro do estado'],['6','Saída, para outro estado'],['7','Saída, para o exterior']]}},
+  {h:'2º e 3º dígitos: faixa da família (tabela oficial)',p:'A família é definida pela faixa, não por um dígito isolado. Exemplos: 5.25x é venda de energia elétrica (não devolução) e 5.15x é transferência (não venda).',table:{head:['Faixa','Família'],rows:[['x.10x a x.12x','Compras (entradas) ou vendas (saídas)'],['x.15x','Transferências'],['x.20x a x.21x','Devoluções e anulações de valores'],['x.25x','Energia elétrica'],['x.30x','Serviços de comunicação'],['x.35x a x.36x','Serviços de transporte'],['x.40x a x.41x','Substituição tributária'],['x.45x','Sistema de integração'],['x.50x','Fim específico de exportação, formação de lote e devoluções'],['x.55x','Ativo imobilizado e material de uso ou consumo'],['x.60x','Créditos e ressarcimentos de ICMS'],['x.65x a x.66x','Combustíveis e lubrificantes'],['x.90x a x.94x','Outras operações (remessas, retornos, bonificação, consignação…)']]}},
+  {h:'Para que ele serve',ul:['Define como a operação é tributada (ICMS, IPI, PIS e COFINS).','Alimenta a escrituração fiscal e o SPED.','Permite ao fisco cruzar o que você declarou com o que o cliente recebeu.']}],
+ ex:'Loja em Vitória (ES) vende uma camisa que comprou de terceiros para um cliente em Vitória: CFOP 5.102. Se o cliente fosse de São Paulo, o código seria 6.102. A mesma venda, só muda o primeiro dígito.',
+ how:[{h:'Como escolher o CFOP em 3 perguntas',ol:['A mercadoria entra ou sai da empresa? (define 1/2/3 ou 5/6/7)','O outro lado está no mesmo estado, em outro estado ou no exterior?','Qual é a operação? Venda, devolução, remessa, transferência, ST?']}],
+ care:['Escolher o CFOP pela cabeça de memória e não pela operação real.','Usar 5.102 em vez de 6.102 quando o cliente é de outro estado.','Usar CFOP "outras saídas" (x.949) quando existe um código específico.','Natureza da operação dizendo uma coisa e CFOP outra.'],
+ rel:['natop','oper','icms','cst'],cta:true},
+{id:'natop',label:'Natureza da Operação',sub:'O motivo da nota',tag:'Campo natOp',c:'#2DD4BF',
+ lead:'É o texto, de até 60 caracteres, que explica por que a nota existe. Ele aparece em destaque no DANFE e funciona como o "assunto" do e-mail: quem lê entende a operação sem precisar abrir o resto.',
+ facts:[['60','caracteres no máximo'],['Texto livre','padronize no ERP'],['DANFE','aparece no topo'],['Casa com CFOP','precisam combinar']],
+ tip:'Cadastre naturezas padronizadas no ERP e amarre cada uma a um CFOP e a uma tributação. Isso evita digitação livre e erro.',
+ det:[
+  {h:'Exemplos de natureza e CFOP que costumam acompanhar',table:{head:['Natureza da operação','CFOP típico'],rows:[['Venda de mercadoria adquirida ou recebida de terceiros','5.102 / 6.102'],['Venda de produção do estabelecimento','5.101 / 6.101'],['Devolução de compra para comercialização','5.202 / 6.202'],['Remessa para conserto','5.915 / 6.915'],['Retorno de conserto','5.916 / 6.916'],['Transferência de mercadoria entre filiais','5.152 / 6.152'],['Remessa em bonificação, doação ou brinde','5.910 / 6.910'],['Remessa em consignação','5.917 / 6.917']]}}],
+ ex:'Natureza: "Remessa para conserto". O ERP preenche CFOP 5.915, marca ICMS como suspenso e já exige a nota de retorno. Um clique, tudo coerente.',
+ how:[{h:'Boas práticas',ul:['Use sempre a mesma redação para a mesma operação.','Evite siglas internas que o destinatário não conhece.','Revise as naturezas quando a legislação mudar.']}],
+ care:['Texto livre diferente a cada emissão, que dificulta auditoria.','Natureza "Venda" com CFOP de remessa.','Ultrapassar 60 caracteres, o que a SEFAZ rejeita.'],rel:['cfop','oper','natnf']},
+{id:'natnf',label:'Natureza da NF',sub:'Tipo e finalidade da nota',tag:'finNFe, tpNF, idDest',c:'#A58BFF',
+ lead:'Aqui o nome varia entre sistemas. Neste mapa, o tema reúne os campos que classificam a nota: finalidade (normal, complementar, ajuste, devolução e, com a Reforma Tributária, nota de crédito e nota de débito), tipo (entrada ou saída) e destino da operação.',
+ facts:[['6','finalidades no leiaute RTC'],['0 e 1','entrada e saída'],['3','destinos possíveis'],['Obrigatório','em todo XML']],
+ tip:'Se o seu ERP tem um campo "natureza da NF", confira o que ele grava no XML. Muitas vezes é a finalidade.',
+ det:[
+  {h:'Finalidade (finNFe)',table:{head:['Código','Uso'],rows:[['1','NF-e normal'],['2','Complementar: acrescenta valor ou imposto a nota já emitida'],['3','Ajuste: casos previstos em norma'],['4','Devolução de mercadoria'],['5','Nota de crédito (NT 2025.002-RTC; confira o leiaute vigente)'],['6','Nota de débito (NT 2025.002-RTC; confira o leiaute vigente)']]}},
+  {h:'Tipo da nota (tpNF)',table:{head:['Código','Uso'],rows:[['0','Entrada'],['1','Saída']]}},
+  {h:'Destino da operação (idDest)',table:{head:['Código','Uso'],rows:[['1','Interna, dentro da UF'],['2','Interestadual'],['3','Com o exterior']]}}],
+ ex:'Cliente devolveu a compra. Quem devolve emite nota com finalidade 4 (devolução), referenciando a chave da nota original, e usa CFOP de devolução. Sem a referência, a SEFAZ pode rejeitar.',
+ how:[{h:'Checklist rápido',ol:['Definir se é nota normal ou especial (complementar, devolução).','Marcar entrada ou saída.','Conferir se destino interno ou interestadual combina com o CFOP.']}],
+ care:['Emitir complementar para corrigir quantidade: complementar só soma valor.','Esquecer a chave referenciada na devolução.','Destino 1 com CFOP 6.xxx (inconsistência).'],rel:['natop','cfop','cce']},
+{id:'oper',label:'Operação',sub:'O negócio por trás da nota',tag:'Entrada e saída',c:'#FFC53D',
+ lead:'A operação é o fato econômico: comprou, vendeu, devolveu, mandou para conserto, transferiu, emprestou. É ela que decide o CFOP, a situação tributária e quais documentos acompanham a mercadoria.',
+ facts:[['Entrada','compra, retorno, devolução de venda'],['Saída','venda, remessa, devolução de compra'],['Par','toda remessa tem retorno'],['Local','UF ou exterior']],
+ tip:'Operações de remessa e retorno são "pares": a nota que sai precisa de uma nota que volta, e as duas devem se referenciar.',
+ det:[
+  {h:'Operações mais comuns',table:{head:['Operação','Saída','Entrada'],rows:[['Venda e compra','5.102 / 6.102','1.102 / 2.102'],['Devolução','5.202 / 6.202','1.202 / 2.202'],['Transferência entre filiais','5.152 / 6.152','1.152 / 2.152'],['Conserto','5.915','1.916'],['Consignação','5.917','1.918 (devolução)'],['Demonstração','5.912','1.913 (retorno)'],['Bonificação','5.910','1.910']]}}],
+ ex:'Você envia uma máquina para conserto (saída 5.915). Quando ela volta, a oficina emite nota de retorno e você lança como entrada 1.916. As duas notas se fecham.',
+ how:[{h:'Passo a passo',ol:['Identifique o fato (o que realmente aconteceu).','Escolha a operação cadastrada no ERP.','Confira CFOP, CST e destinatário.','Controle o retorno de remessas com prazo.']}],
+ care:['Remessa sem controle de retorno.','Tratar doação como venda (ou o contrário).','Operação interestadual lançada como interna.'],rel:['cfop','natop','cte']},
+{id:'nfe',label:'NF-e',sub:'A nota fiscal eletrônica',tag:'Modelo 55',c:'#FF8A3D',
+ lead:'A NF-e (modelo 55) é o arquivo XML assinado digitalmente que a SEFAZ autoriza antes da mercadoria circular. O DANFE é só a versão impressa de acompanhamento. A validade vem do XML autorizado.',
+ facts:[['44','posições na chave de acesso'],['XML','é o documento válido'],['55','modelo da NF-e'],['65','modelo da NFC-e (varejo)']],
+ tip:'Guarde o XML pelo prazo decadencial e prescricional (referência usual: 5 anos), observando a legislação da UF. O DANFE pode ser reimpresso; o XML perdido é problema.',
+ det:[
+  {h:'Anatomia da chave de acesso (44 posições)',p:'Com o CNPJ alfanumérico (NT Conjunta DF-e 2025.001 e NT 2026.004), a chave pode conter letras na posição do CNPJ. O tamanho e a estrutura continuam os mesmos, e o dígito verificador passa a ser calculado pelo valor ASCII de cada caractere menos 48.',table:{head:['Tamanho','Campo'],rows:[['2','UF do emitente'],['4','Ano e mês (AAMM)'],['14','CNPJ do emitente (pode ser alfanumérico)'],['2','Modelo (55)'],['3','Série'],['9','Número da nota'],['1','Forma de emissão'],['8','Código numérico'],['1','Dígito verificador']]}},
+  {h:'Documentos fiscais eletrônicos',table:{head:['Modelo','Documento'],rows:[['55','NF-e: venda de mercadorias'],['65','NFC-e: venda ao consumidor'],['57','CT-e: transporte de cargas'],['67','CT-e OS: transporte de pessoas e valores'],['58','MDF-e: manifesto de cargas'],['62','NFCom: serviços de comunicação'],['63','BP-e: bilhete de passagem'],['66','NF3e: energia elétrica'],['—','NFS-e: serviços (padrão nacional, com leiaute próprio)']]}}],
+ ex:'Ao fechar o pedido, o ERP gera o XML, assina com certificado digital, envia à SEFAZ e recebe o protocolo de autorização. Só depois a mercadoria pode sair.',
+ how:[{h:'Situações da nota',ul:['Autorizada: pode circular.','Rejeitada: erro de validação, corrija e reenvie.','Denegada: problema cadastral de emitente ou destinatário.','Cancelada: evento registrado depois da autorização.']}],
+ care:['Mercadoria na estrada sem autorização.','Certificado digital vencido no dia da emissão.','Perder o XML de entrada e não conseguir tomar crédito.','Sistema que valida CNPJ ou chave só com números (o CNPJ alfanumérico exige adaptação).'],rel:['natnf','eventos','cte']},
+{id:'cst',label:'CST e CSOSN',sub:'Situação tributária do item',tag:'ICMS, IPI, PIS, COFINS',c:'#D84DF0',
+ lead:'CST (regime normal) e CSOSN (Simples Nacional) descrevem a situação tributária do item: tributado, isento, com ST, com diferimento e assim por diante. Eles trabalham junto com o CFOP.',
+ facts:[['CST','2 dígitos + origem, regime normal'],['CSOSN','3 dígitos, Simples'],['Por imposto','ICMS, IPI, PIS, COFINS'],['Origem','1 dígito antes do CST']],
+ tip:'CFOP diz o que foi a operação. CST diz como o imposto foi tratado. Um não substitui o outro.',
+ det:[
+  {h:'CST do ICMS (regime normal)',p:'Os códigos 02, 15, 53 e 61 foram criados para o ICMS monofásico sobre combustíveis (LC 192/2022 e convênios do CONFAZ).',table:{head:['CST','Situação'],rows:[['00','Tributada integralmente'],['02','Tributação monofásica própria sobre combustíveis'],['10','Tributada e com cobrança por ST'],['15','Tributação monofásica própria e com responsabilidade pela retenção sobre combustíveis'],['20','Com redução de base de cálculo'],['30','Isenta ou não tributada, com ST'],['40','Isenta'],['41','Não tributada'],['50','Suspensão'],['51','Diferimento'],['53','Tributação monofásica sobre combustíveis com recolhimento diferido'],['60','ICMS cobrado antes por ST'],['61','Tributação monofásica sobre combustíveis cobrada anteriormente'],['70','Redução de base e ST'],['90','Outras']]}},
+  {h:'CSOSN (Simples Nacional)',table:{head:['CSOSN','Situação'],rows:[['101','Tributada com permissão de crédito'],['102','Tributada sem permissão de crédito'],['103','Isenção do ICMS para faixa de receita'],['201 a 203','Com cobrança de ICMS por ST'],['300','Imune'],['400','Não tributada pelo Simples'],['500','ICMS cobrado antes por ST'],['900','Outros']]}}],
+ ex:'Loja do Simples vende produto cujo ICMS já foi retido na compra (ST). Usa CFOP 5.405 e CSOSN 500, que informa que o imposto já foi recolhido antes.',
+ how:[{h:'Combinações que se repetem',ul:['Venda comum no regime normal: CFOP 5.102 + CST 00.','Revenda de produto com ST já cobrada: CFOP 5.405 + CST 60.','Simples com crédito: CFOP 5.102 + CSOSN 101.']}],
+ care:['CST de regime normal em empresa do Simples e o inverso.','CFOP de ST sem CST de ST.','Mercadoria sem NCM correta, que muda a tributação.'],rel:['icms','cfop','ipi']}
+];
+TOPICS.push(
+{id:'icms',label:'ICMS',sub:'Imposto estadual sobre circulação',tag:'Estadual',c:'#F43F5E',
+ lead:'Imposto estadual sobre a circulação de mercadorias e sobre serviços de transporte interestadual e intermunicipal e de comunicação. É não cumulativo: você recolhe a diferença entre o imposto das suas vendas e o das suas compras.',
+ facts:[['7, 12 e 4%','alíquotas interestaduais'],['Não cumulativo','débito menos crédito'],['ST','recolhimento antecipado'],['DIFAL','venda a consumidor de outra UF']],
+ tip:'Antes de calcular, descubra três coisas: a origem e o destino, se o produto tem ST e o regime tributário da empresa.',
+ det:[
+  {h:'Alíquotas interestaduais',table:{head:['Alíquota','Quando'],rows:[['7%','Origem Sul ou Sudeste (exceto ES) para Norte, Nordeste, Centro-Oeste e ES'],['12%','Demais operações interestaduais'],['4%','Produtos importados e conteúdo de importação acima de 40%, conforme regra']]}},
+  {h:'Conceitos que mais aparecem',ul:['Débito e crédito: o ICMS destacado na venda é débito; o da compra é crédito.','ST (substituição tributária): um contribuinte recolhe o imposto de toda a cadeia. Usa CFOPs 5.4xx e 6.4xx.','DIFAL: diferença entre a alíquota interna do destino e a interestadual, em venda a consumidor final.','Diferimento, suspensão, isenção e redução de base: situações definidas em CST.']},
+  {h:'O que é fato gerador',ul:['Saída de mercadoria do estabelecimento.','Prestação de serviço de transporte interestadual e intermunicipal.','Prestação de serviço de comunicação.','Entrada de mercadoria importada.']}],
+ ex:'Venda de R$ 1.000 com alíquota de 18%: ICMS destacado de R$ 180. Se na compra dessa mercadoria houve R$ 100 de crédito, você recolhe R$ 80 no mês.',
+ how:[{h:'Como o ICMS entra na nota',ol:['O ERP lê o NCM, o CFOP e o destino.','Define o CST e a alíquota.','Calcula base de cálculo e valor do imposto por item.','Apura o saldo no mês (débito menos crédito).']}],
+ care:['Alíquota de outra UF ou de outro produto.','Esquecer o ST em itens da lista do estado.','Crédito sobre material de uso e consumo.','Não recolher DIFAL em venda interestadual a consumidor final.'],rel:['cst','ipi','cfop','reforma']},
+{id:'ipi',label:'IPI',sub:'Imposto federal sobre industrializados',tag:'Federal',c:'#4ADE80',
+ lead:'Imposto federal que incide sobre produtos industrializados. É seletivo: itens essenciais pagam pouco ou nada, supérfluos pagam mais. Também é não cumulativo, com crédito nas compras e débito nas vendas.',
+ facts:[['TIPI','tabela de alíquotas'],['NCM','define a alíquota'],['Seletivo','varia por produto'],['Indústria','comércio comum não destaca']],
+ tip:'IPI quase sempre é assunto de indústria, importador e equiparado. Loja que só revende, em geral, não destaca IPI.',
+ det:[
+  {h:'Quando ele incide',p:'Pela LC 214/2025, as alíquotas do IPI serão reduzidas a zero a partir de 2027, exceto para produtos também industrializados na Zona Franca de Manaus.',ul:['Na saída do produto do estabelecimento industrial ou equiparado.','No desembaraço aduaneiro do produto importado.','Na arrematação de produto apreendido ou abandonado.']},
+  {h:'CST do IPI',table:{head:['CST','Situação'],rows:[['00','Entrada com recuperação de crédito'],['01','Entrada tributada com alíquota zero'],['02','Entrada isenta'],['03','Entrada não tributada'],['04','Entrada imune'],['05','Entrada com suspensão'],['49','Outras entradas'],['50','Saída tributada'],['51','Saída tributável com alíquota zero'],['52','Saída isenta'],['53','Saída não tributada'],['54','Saída imune'],['55','Saída com suspensão'],['99','Outras saídas']]}}],
+ ex:'Indústria vende um produto de R$ 10.000 com IPI de 10%. Destaca R$ 1.000 de IPI na nota. O comprador paga R$ 11.000 e, se for contribuinte, pode se creditar do IPI.',
+ how:[{h:'Passo a passo',ol:['Identifique o NCM do produto.','Consulte a alíquota na TIPI.','Aplique sobre o valor total da operação (produtos e despesas acessórias previstas).','Informe CST de saída (50 a 99).']}],
+ care:['NCM errado, que gera alíquota errada.','Destacar IPI em empresa que não é industrial ou equiparada.','Esquecer que o IPI entra na base do ICMS, exceto na operação entre contribuintes, com produto para industrialização ou comercialização e fato gerador dos dois impostos (CF, art. 155, §2º, XI).'],rel:['icms','cst','nfe']},
+{id:'cte',label:'CT-e',sub:'Conhecimento de transporte',tag:'Modelo 57',c:'#F472B6',
+ lead:'Documento eletrônico emitido pelo transportador para comprovar o frete. Traz as chaves das notas transportadas, o ICMS do serviço e identifica quem paga: remetente, destinatário ou terceiro.',
+ facts:[['57','modelo do CT-e'],['67','modelo CT-e OS'],['MDF-e','manifesto da carga'],['CIF e FOB','quem paga o frete']],
+ tip:'O CT-e é emitido pela transportadora, não pelo vendedor. O vendedor só informa a modalidade de frete na NF-e.',
+ det:[
+  {h:'Modalidade do frete na NF-e (modFrete)',table:{head:['Código','Quem paga'],rows:[['0','Contratação por conta do remetente (no mercado interno, chamado de CIF)'],['1','Contratação por conta do destinatário (chamado de FOB)'],['2','Terceiros'],['3','Transporte próprio do remetente'],['4','Transporte próprio do destinatário'],['9','Sem frete']]}},
+  {h:'CFOPs de transporte',table:{head:['Código','Uso'],rows:[['5.351 a 5.360','Prestação de transporte iniciada e terminada na mesma UF'],['6.351 a 6.360','Prestação de transporte interestadual'],['7.358','Prestação de transporte ao exterior'],['1.351 a 1.360','Aquisição de frete, dentro da UF'],['2.351 a 2.360','Aquisição de frete, interestadual']]}},
+  {h:'Modais',ul:['Rodoviário, aéreo, aquaviário, ferroviário, dutoviário e multimodal.']}],
+ ex:'Sua empresa vende e entrega. A transportadora recebe a carga, emite o CT-e relacionando as chaves das NF-e e o MDF-e agrupa as cargas do veículo no trajeto.',
+ how:[{h:'Quem emite o quê',ul:['Vendedor: NF-e da mercadoria.','Transportador: CT-e do frete e MDF-e da viagem.','Comprador: registra o frete como aquisição de serviço de transporte.']}],
+ care:['Lançar o frete como mercadoria.','Não vincular a chave do CT-e à nota.','Não emitir o MDF-e quando exigido: em operações interestaduais e, em hipóteses definidas pela UF, também em operações internas (Ajuste SINIEF 21/10).'],rel:['nfe','icms','oper']},
+{id:'cce',label:'CC-e',sub:'Carta de correção eletrônica',tag:'Evento 110110',c:'#38BDF8',
+ lead:'Evento eletrônico que corrige erros em uma NF-e sem cancelar a nota. É registrado na SEFAZ, assinado digitalmente e passa a valer junto com o documento original.',
+ facts:[['20','cartas por nota'],['15 a 1000','caracteres no texto'],['110110','código do evento'],['Assinada','certificado digital']],
+ tip:'Regra de ouro: a CC-e corrige texto e cadastro, nunca valores. Se mexeu em dinheiro, é caso de cancelar ou complementar.',
+ det:[
+  {h:'O que pode ser corrigido',ul:['Dados do transportador, peso, volume e espécie.','Informações complementares.','Pequenos erros de grafia em descrição ou endereço.','<b>Depende da UF:</b> alguns fiscos aceitam corrigir CFOP ou CST quando não há alteração de imposto; outros não. Confirme na SEFAZ da sua UF antes.']},
+  {h:'O que não pode',p:'Base legal: Convênio s/nº de 1970, art. 7º, §1º-A.',ul:['Variáveis que determinam o valor do imposto: base de cálculo, alíquota, diferença de preço, quantidade e valor da operação.','Dados cadastrais que impliquem mudança do remetente ou do destinatário.','Data de emissão ou de saída.']},
+  {h:'Regras práticas',ul:['A última carta deve conter todas as correções, porque substitui a anterior.','Texto objetivo, sem repetir o que não mudou.','O prazo depende da legislação, e as fontes divergem. Confirme na SEFAZ da sua UF.']}],
+ ex:'A nota saiu com o peso bruto errado. Emite-se a CC-e com o campo e o novo valor. Se o preço de um item estivesse errado, seria caso de cancelamento (dentro do prazo) ou nota complementar.',
+ how:[{h:'Qual caminho escolher',table:{head:['Erro','Caminho'],rows:[['Peso, volume, transportador','CC-e'],['Texto das informações complementares','CC-e'],['Valor, quantidade ou imposto','Cancelar e reemitir, ou nota complementar'],['Destinatário errado','Cancelar e reemitir'],['Numeração pulada','Inutilização']]}}],
+ care:['Tentar corrigir valor com CC-e.','Enviar várias cartas e esquecer de repetir as anteriores.','Perder o prazo e ter de resolver por outro caminho.'],rel:['eventos','nfe','natnf']},
+{id:'eventos',label:'Eventos da NF-e',sub:'Cancelar, inutilizar, manifestar',tag:'Pós-emissão',c:'#F0A0A0',
+ lead:'Depois de autorizada, a nota continua viva: pode ser cancelada, ter a numeração inutilizada, receber carta de correção e ser manifestada pelo destinatário. Cada ação vira um evento registrado na SEFAZ.',
+ facts:[['Cancelamento','em geral até 24 h'],['Inutilização','números não usados'],['Manifestação','do destinatário'],['Evento','tudo fica registrado']],
+ tip:'Cancelar é para nota emitida com problema que ainda não circulou. Inutilizar é para número que nunca virou nota.',
+ det:[
+  {h:'Comparativo',table:{head:['Ação','Quando usar'],rows:[['Cancelamento','Nota autorizada que não deve valer (operação não ocorreu ou erro que CC-e não corrige). Prazo de referência: 24 horas, e alguns estados admitem mais. Confirme na sua UF.'],['Inutilização','Número da sequência foi pulado ou perdido e nenhuma nota foi autorizada com ele.'],['CC-e','Correção de texto e dados que não alteram imposto.'],['Manifestação do destinatário','Ciência, confirmação, desconhecimento ou operação não realizada.']]}},
+  {h:'Manifestação do destinatário',ul:['Ciência da operação.','Confirmação da operação.','Desconhecimento da operação.','Operação não realizada.']}],
+ ex:'Nota emitida para o cliente errado e ainda não despachada: cancela-se dentro do prazo e emite-se outra. Se o sistema pulou o número 1043 sem emitir nada, inutiliza-se o 1043.',
+ how:[{h:'Antes de cancelar',ol:['Mercadoria circulou? Se sim, a regra é outra.','Há CT-e ou MDF-e vinculado?','Dentro do prazo da sua UF?','Registre o motivo com pelo menos 15 caracteres.']}],
+ care:['Cancelar nota com mercadoria já entregue.','Deixar buracos de numeração sem inutilizar.','Ignorar manifestação do destinatário em notas de alto valor.'],rel:['cce','nfe','cte']},
+{id:'reforma',label:'Reforma Tributária',sub:'IBS, CBS e Imposto Seletivo',tag:'Transição',c:'#C6F135',
+ lead:'A reforma do consumo (EC 132/2023, regulamentada pela LC 214/2025) cria o IBS (estados e municípios), a CBS (federal) e o Imposto Seletivo. Eles substituem gradualmente ICMS, ISS, PIS, COFINS e, em grande parte, o IPI. Durante a transição, os dois sistemas convivem.',
+ facts:[['IBS','estados e municípios'],['CBS','federal'],['IS','imposto seletivo'],['2033','novo sistema completo']],
+ tip:'Para a rotina fiscal, o efeito prático é novos campos nos documentos e mais atenção ao cadastro de produto e à classificação.',
+ det:[
+  {h:'Linha do tempo (referência: nov/2026)',table:{head:['Período','O que muda'],rows:[['2026','Teste: CBS de 0,9% e IBS de 0,1% destacados nos documentos (LC 214/2025). Campos de IBS e CBS obrigatórios pela legislação; as datas de rejeição automática foram alteradas por atos conjuntos da RFB e do CGIBS. Confira o Portal da NF-e.'],['2027 e 2028','CBS cobrada e PIS e COFINS extintos. IBS a 0,1% (0,05% UF + 0,05% município). IPI zerado, exceto produtos também industrializados na ZFM. Início do Imposto Seletivo. Há PEC em tramitação sobre a manutenção temporária do IPI em jan/2027, ainda não vigente.'],['2029 a 2032','IBS equivalente a 10%, 20%, 30% e 40% da carga de ICMS e ISS, que são reduzidos na mesma proporção.'],['2033','ICMS e ISS extintos. Apenas CBS, IBS e Imposto Seletivo sobre o consumo.']]}},
+  {h:'Princípios do novo modelo',ul:['Tributação no destino.','Não cumulatividade ampla: crédito sobre quase tudo que foi pago.','Imposto "por fora": o tributo não compõe a própria base.','Regimes específicos e alíquotas reduzidas para alguns setores.']}],
+ ex:'Em 2026, a NF-e de uma empresa do regime normal traz o grupo IBS/CBS, com cClassTrib e CST próprios, ao lado de ICMS e IPI. A LC 214/2025 dispensa o recolhimento desses valores de teste para quem cumpre as obrigações acessórias, mas o cadastro precisa estar certo.',
+ how:[{h:'Como se preparar',ol:['Atualizar o ERP e o emissor de NF-e.','Revisar NCM e classificação de produtos.','Acompanhar as notas técnicas da NF-e.','Treinar a equipe fiscal.']}],
+ care:['Achar que ICMS e ISS deixam de existir já (vão até 2033).','Ignorar as novas notas técnicas.','Cadastro de produto desatualizado.'],rel:['icms','ipi','nfe'],note:'Data de referência: novembro de 2026. Fontes: EC 132/2023, LC 214/2025, NT 2025.002-RTC e atos conjuntos RFB/CGIBS. Confirme sempre nas fontes oficiais.'}
+);
+/* [sufixo, descrição, quando usar, exemplo, tributação típica, espelha em outro grupo?] */
+const ENT=[
+['101','Compra para industrialização ou produção rural','Indústria compra matéria-prima ou insumo que será transformado.','Fábrica de móveis compra chapas de madeira.','ICMS com crédito; IPI conforme o produto.',1],
+['102','Compra para comercialização','Empresa compra mercadoria para revender sem transformar.','Loja compra camisas de um atacadista.','ICMS com crédito (regime normal).',1],
+['111','Compra para industrialização, de mercadoria recebida anteriormente em consignação industrial','Fecha uma consignação industrial: a mercadoria recebida foi usada e agora é comprada.','Recebeu peças em consignação, usou na produção e confirma a compra.','Segue a tributação da compra normal.',0],
+['121','Compra para industrialização, em venda à ordem, já recebida do vendedor remetente','Mercadoria foi vendida à ordem e já chegou por outro remetente.','Insumo entregue por um depósito a mando do vendedor.','Segue a compra normal.',0],
+['151','Transferência para industrialização ou produção rural','Filial recebe insumo de outra filial da mesma empresa.','Matriz envia aço para a filial industrial.','Orientação didática: ver ADC 49/STF e LC 204/2023; a entrada pode ter crédito transferido pela origem.',1],
+['152','Transferência para comercialização','Filial recebe mercadoria de outra filial para revender.','Centro de distribuição abastece a loja.','Orientação didática: ver ADC 49/STF e LC 204/2023; a entrada pode ter crédito transferido pela origem.',1],
+['201','Devolução de venda de produção do estabelecimento','Cliente devolve produto que você fabricou.','Cliente devolve uma cadeira fabricada por você.','Estorna ICMS e IPI da venda original.',1],
+['202','Devolução de venda de mercadoria adquirida ou recebida de terceiros','Cliente devolve mercadoria que você havia revendido.','Cliente devolve uma camisa comprada de terceiros.','Recupera o ICMS destacado na venda.',1],
+['401','Compra para industrialização ou produção rural em operação com mercadoria sujeita ao regime de substituição tributária','Compra de insumo com ICMS-ST.','Indústria compra produto com ST já retida.','ICMS-ST retido pelo fornecedor.',1],
+['403','Compra para comercialização em operação com mercadoria sujeita ao regime de substituição tributária','Revenda de item com ICMS-ST.','Loja compra bebidas com ST.','ICMS-ST retido pelo fornecedor, sem novo recolhimento na revenda.',1],
+['551','Compra de bem para o ativo imobilizado','Aquisição de máquina, móvel ou equipamento de uso próprio.','Compra de uma máquina de embalagem.','Crédito de ICMS do ativo em parcelas (CIAP).',1],
+['556','Compra de material para uso ou consumo','Compra de itens consumidos, não revendidos.','Material de limpeza e escritório.','Em geral sem direito a crédito de ICMS.',1],
+['910','Entrada de bonificação, doação ou brinde','Recebe mercadoria sem custo, como bonificação.','Fornecedor bonifica 10 caixas na compra.','Depende da operação de origem.',1],
+['911','Entrada de amostra grátis','Recebe amostra sem custo.','Fornecedor envia amostra de produto novo.','Sem valor comercial, tributação conforme a regra do estado.',1],
+['913','Retorno de mercadoria ou bem remetido para demonstração, mostruário ou treinamento','Volta o produto que foi enviado para demonstração.','Cliente devolve equipamento de demonstração.','Retorno sem nova venda.',1],
+['915','Entrada de mercadoria ou bem recebido para conserto ou reparo','Você recebe um bem de terceiro para consertar.','Cliente envia notebook para a assistência.','Em geral suspensão de ICMS.',1],
+['916','Retorno de mercadoria ou bem remetido para conserto ou reparo','Volta o bem que você enviou para conserto.','Máquina volta da oficina.','Fecha a remessa 5.915.',1],
+['917','Entrada de mercadoria recebida em consignação mercantil ou industrial','Você recebe mercadoria para vender em nome do consignante.','Loja recebe livros em consignação.','Sem venda ainda; imposto na venda.',1],
+['918','Devolução de mercadoria remetida em consignação mercantil ou industrial','Consignatário devolve o que você consignou e não vendeu.','Loja devolve livros que não vendeu.','Estorna a remessa em consignação.',1],
+['920','Entrada de vasilhame ou sacaria','Recebe embalagens retornáveis.','Cervejaria recebe caixas e garrafas.','Operação de embalagem retornável.',1],
+['921','Retorno de vasilhame ou sacaria','Volta a embalagem que você enviou.','Cliente devolve engradados.','Fecha a remessa 5.920.',1],
+['116','Compra para industrialização ou produção rural originada de encomenda para recebimento futuro','Entrada física de insumo comprado antes por simples faturamento (x.922).','Indústria pagou antecipado e recebe o aço meses depois.','Orientação didática: o ICMS costuma ser destacado na nota da remessa; confira a UF.',1],
+['117','Compra para comercialização originada de encomenda para recebimento futuro','Entrada física de mercadoria comprada antes por simples faturamento (x.922).','Loja recebe o lote faturado no mês anterior.','Orientação didática: crédito vinculado à nota da remessa efetiva; confira a UF.',1],
+['406','Compra de bem para o ativo imobilizado cuja mercadoria está sujeita ao regime de substituição tributária','Compra de bem do ativo com ICMS-ST na cadeia.','Compra de equipamento listado no regime de ST.','Orientação didática: verificar ST, DIFAL e regras de crédito do ativo (CIAP).',1],
+['407','Compra de mercadoria para uso ou consumo cuja mercadoria está sujeita ao regime de substituição tributária','Compra de material de uso e consumo com ICMS-ST.','Empresa compra produtos de limpeza sujeitos a ST.','Orientação didática: em geral sem crédito; verificar ST e DIFAL.',1],
+['410','Devolução de venda de produção do estabelecimento em operação com produto sujeito ao regime de substituição tributária','Cliente devolve produto fabricado por você e vendido com ST.','Varejo devolve bebidas fabricadas por você com ST retida.','Orientação didática: recuperação do ICMS próprio e da ST conforme a legislação da UF.',1],
+['411','Devolução de venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária','Cliente devolve mercadoria de terceiros vendida com ST.','Oficina devolve autopeças vendidas com ST.','Orientação didática: o tratamento da ST na devolução depende da UF.',1],
+['901','Entrada para industrialização por encomenda','Você recebe material do cliente para industrializar por encomenda.','Confecção recebe tecido do cliente para costurar.','Orientação didática: costuma haver suspensão de ICMS e IPI, conforme a legislação.',1],
+['902','Retorno de mercadoria remetida para industrialização por encomenda','Volta o material que você mandou industrializar, agora processado.','Tecido volta como camisas prontas.','Orientação didática: acompanha a cobrança do serviço de industrialização (x.124).',1],
+['903','Entrada de mercadoria remetida para industrialização e não aplicada no referido processo','Volta material enviado para industrialização que não foi usado.','Sobra de tecido devolvida pela confecção.','Orientação didática: fecha a remessa x.901.',1],
+['905','Entrada de mercadoria recebida para depósito em depósito fechado ou armazém geral','Armazém recebe mercadoria de terceiro para guardar.','Armazém geral recebe grãos do depositante.','Orientação didática: em geral não incidência ou suspensão, conforme a UF.',1],
+['906','Retorno de mercadoria remetida para depósito fechado ou armazém geral','Volta a mercadoria que estava armazenada.','Empresa recebe de volta o estoque do armazém.','Orientação didática: fecha a remessa x.905.',1],
+['908','Entrada de bem por conta de contrato de comodato','Recebe bem emprestado gratuitamente.','Bar recebe freezer em comodato do fornecedor.','Orientação didática: em geral não incidência (Súmula 573 do STF), conforme a UF.',1],
+['909','Retorno de bem remetido por conta de contrato de comodato','Volta o bem que você emprestou em comodato.','Freezer volta ao fornecedor no fim do contrato.','Orientação didática: fecha a remessa x.908.',1],
+['922','Lançamento efetuado a título de simples faturamento decorrente de compra para recebimento futuro','Registra a compra faturada antes da entrega física.','Compra paga em março com entrega em maio.','Orientação didática: em geral sem destaque de ICMS no faturamento; confira a UF.',1],
+['923','Entrada de mercadoria recebida do vendedor remetente, em venda à ordem','Recebe a mercadoria enviada diretamente pelo vendedor remetente, em venda à ordem.','Cliente recebe o produto direto do fornecedor do seu vendedor.','Orientação didática: confira as duas notas (venda e remessa) e a regra da UF.',1],
+['949','Outra entrada de mercadoria ou prestação de serviço não especificada','Entrada que não se encaixa em nenhum outro CFOP.','Situação rara sem código específico.','Depende do caso; evite usar quando houver CFOP próprio.',1]
+];
+const EXT_IN=[
+['101','Compra para industrialização ou produção rural','Importa insumo que será transformado.','Fábrica importa componentes eletrônicos.','Imposto de importação, IPI, ICMS, PIS e COFINS na entrada.'],
+['102','Compra para comercialização','Importa mercadoria para revender.','Importadora traz brinquedos da China.','Impostos de importação e ICMS na entrada.'],
+['127','Compra para industrialização sob o regime de drawback','Importa insumo com suspensão de tributos para exportar o produto final.','Fábrica importa tecido para exportar camisas.','Tributos suspensos enquanto o regime for cumprido.'],
+['551','Compra de bem para o ativo imobilizado','Importa máquina ou equipamento de uso próprio.','Importa uma máquina de corte.','Impostos de importação; crédito conforme regra do ativo.'],
+['949','Outra entrada de mercadoria ou prestação de serviço não especificada','Entrada do exterior sem CFOP específico.','Caso raro.','Depende do caso.']
+];
+const SAI=[
+['101','Venda de produção do estabelecimento','Indústria vende o que fabricou.','Fábrica vende cadeiras.','ICMS e IPI destacados.',1],
+['102','Venda de mercadoria adquirida ou recebida de terceiros','Comércio vende mercadoria comprada para revenda.','Loja vende uma camisa ao cliente.','ICMS destacado (regime normal).',1],
+['103','Venda de produção do estabelecimento, efetuada fora do estabelecimento','Venda realizada fora da fábrica, como em feira.','Vendedor externo vende produtos da fábrica.','ICMS e IPI como venda normal.',1],
+['124','Industrialização efetuada para outra empresa','Você transforma material de terceiro e cobra pelo serviço.','Gráfica imprime material enviado pelo cliente.','IPI e ICMS sobre o serviço, conforme o caso.',1],
+['151','Transferência de produção do estabelecimento','Envia produto fabricado para outra filial.','Fábrica abastece o centro de distribuição.','Orientação didática: após a ADC 49 do STF e a LC 204/2023, a transferência entre estabelecimentos do mesmo titular não é fato gerador do ICMS, com regras de transferência de crédito. Confira a regra vigente na UF.',1],
+['152','Transferência de mercadoria adquirida ou recebida de terceiros','Envia mercadoria revendável para outra filial.','CD envia estoque para a loja.','Orientação didática: ver ADC 49/STF e LC 204/2023 sobre transferência entre estabelecimentos do mesmo titular.',1],
+['201','Devolução de compra para industrialização ou produção rural','Devolve ao fornecedor um insumo comprado.','Devolve chapas defeituosas.','Estorna o crédito da compra.',1],
+['202','Devolução de compra para comercialização','Devolve ao fornecedor mercadoria comprada para revenda.','Loja devolve camisas com defeito.','Estorna o crédito de ICMS da compra.',1],
+['401','Venda de produção do estabelecimento em operação com produto sujeito ao regime de substituição tributária, na condição de contribuinte substituto','Indústria vende item com ST e retém o ICMS dos próximos elos.','Fábrica de bebidas vende ao varejo.','ICMS próprio mais ICMS-ST.',1],
+['403','Venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária, na condição de contribuinte substituto','Você revende item com ST e é o substituto.','Atacadista vende produto com ST ao varejo.','ICMS-ST retido na nota.',1],
+['405','Venda de mercadoria adquirida ou recebida de terceiros em operação com mercadoria sujeita ao regime de substituição tributária, na condição de contribuinte substituído','Revende mercadoria cujo ICMS-ST já foi retido antes.','Loja vende bebida comprada com ST.','Sem novo ICMS; ST já recolhido.',0],
+['501','Remessa de produção do estabelecimento, com fim específico de exportação','Vende ou remete para trading ou comercial exportadora que vai exportar.','Fábrica vende a uma trading.','Orientação didática: pode haver não incidência do ICMS (LC 87/96, art. 3º, parágrafo único) e suspensão do IPI, desde que cumpridos os requisitos e comprovada a exportação.',1],
+['551','Venda de bem do ativo imobilizado','Vende um bem usado da própria empresa.','Venda de uma máquina antiga.','ICMS conforme regra do estado e do tempo de uso.',1],
+['556','Devolução de compra de material de uso ou consumo','Devolve material de uso e consumo ao fornecedor.','Devolve material de escritório errado.','Estorna o que foi lançado na compra.',1],
+['910','Remessa em bonificação, doação ou brinde','Entrega mercadoria sem cobrança.','Envia 10 unidades de bonificação ao cliente.','Em geral tributa como operação; valor conforme regra.',1],
+['911','Remessa de amostra grátis','Envia amostra a cliente em potencial.','Amostra de produto novo.','Regra varia por estado.',1],
+['912','Remessa de mercadoria ou bem para demonstração, mostruário ou treinamento','Empresta produto para o cliente ver e testar.','Envia equipamento para demonstração.','Em geral suspensão; deve voltar.',1],
+['913','Retorno de mercadoria ou bem recebido para demonstração ou mostruário','Devolve ao dono um bem que recebeu para demonstração.','Devolve o equipamento recebido.','Fecha a remessa de demonstração.',1],
+['915','Remessa de mercadoria ou bem para conserto ou reparo','Envia bem para conserto.','Envia máquina para a oficina.','Em geral suspensão de ICMS; deve retornar.',1],
+['916','Retorno de mercadoria ou bem recebido para conserto ou reparo','Devolve ao cliente o bem consertado.','Entrega o notebook consertado.','Fecha a entrada 1.915.',1],
+['917','Remessa de mercadoria em consignação mercantil ou industrial','Envia mercadoria para o consignatário vender.','Envia livros a uma livraria.','Imposto devido na venda efetiva.',1],
+['918','Devolução de mercadoria recebida em consignação mercantil ou industrial','Devolve ao consignante o que não vendeu.','Loja devolve produtos consignados.','Estorna a entrada em consignação.',1],
+['919','Devolução simbólica de mercadoria recebida em consignação e já vendida ou utilizada na industrialização','Consignatário informa o que vendeu ou usou.','Loja vendeu os produtos consignados.','Base para o faturamento ao consignante.',1],
+['920','Remessa de vasilhame ou sacaria','Envia embalagem retornável.','Envia garrafas retornáveis.','Operação de embalagem.',1],
+['921','Devolução de vasilhame ou sacaria','Devolve a embalagem retornável.','Devolve engradados.','Fecha a remessa de vasilhame.',1],
+['923','Remessa de mercadoria por conta e ordem de terceiros, em venda à ordem ou em operações com armazém geral ou depósito fechado','Mercadoria sai do seu estoque em venda à ordem.','Armazém envia mercadoria a mando do vendedor.','Acompanha a nota do vendedor original.',1],
+['116','Venda de produção do estabelecimento originada de encomenda para entrega futura','Entrega física de produto vendido antes por simples faturamento (x.922).','Fábrica entrega as máquinas faturadas no mês anterior.','Orientação didática: o ICMS costuma ser destacado na remessa; confira a UF.',1],
+['117','Venda de mercadoria adquirida ou recebida de terceiros, originada de encomenda para entrega futura','Entrega física de mercadoria de terceiros faturada antes (x.922).','Distribuidor entrega o lote vendido antecipadamente.','Orientação didática: o ICMS costuma ser destacado na remessa; confira a UF.',1],
+['118','Venda de produção do estabelecimento entregue ao destinatário por conta e ordem do adquirente originário, em venda à ordem','Você fabricou e entrega direto ao cliente do seu comprador.','Indústria entrega ao cliente final a pedido do distribuidor.','Orientação didática: envolve também a nota de remessa x.923; confira a UF.',1],
+['119','Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário por conta e ordem do adquirente originário, em venda à ordem','Igual ao x.118, com mercadoria de terceiros.','Atacadista entrega ao cliente do seu comprador.','Orientação didática: envolve também a nota de remessa x.923; confira a UF.',1],
+['120','Venda de mercadoria adquirida ou recebida de terceiros entregue ao destinatário pelo vendedor remetente, em venda à ordem','Você é o adquirente originário e revende mercadoria que o seu fornecedor entregará direto.','Distribuidor fatura ao cliente; o fornecedor entrega.','Orientação didática: confira as duas notas e a regra da UF.',1],
+['410','Devolução de compra para industrialização ou produção rural em operação com mercadoria sujeita ao regime de substituição tributária','Devolve ao fornecedor insumo comprado com ST.','Indústria devolve embalagens com ST retida.','Orientação didática: tratamento da ST na devolução conforme a UF.',1],
+['411','Devolução de compra para comercialização em operação com mercadoria sujeita ao regime de substituição tributária','Devolve ao fornecedor mercadoria para revenda comprada com ST.','Loja devolve bebidas com ST que vieram avariadas.','Orientação didática: tratamento da ST na devolução conforme a UF.',1],
+['552','Transferência de bem do ativo imobilizado','Envia bem do ativo para outro estabelecimento da empresa.','Matriz transfere uma empilhadeira para a filial.','Orientação didática: ver ADC 49/STF e LC 204/2023; controle do CIAP quando houver crédito.',1],
+['557','Transferência de material de uso ou consumo','Envia material de uso e consumo para outro estabelecimento.','Matriz envia material de escritório à filial.','Orientação didática: ver ADC 49/STF e LC 204/2023.',1],
+['901','Remessa para industrialização por encomenda','Envia material para outra empresa industrializar.','Marca envia tecido à confecção terceirizada.','Orientação didática: costuma haver suspensão de ICMS e IPI, com prazo de retorno; confira a UF.',1],
+['902','Retorno de mercadoria utilizada na industrialização por encomenda','Devolve ao encomendante o material aplicado no produto.','Confecção devolve o tecido transformado em camisas.','Orientação didática: acompanha a cobrança do serviço (x.124).',1],
+['903','Retorno de mercadoria recebida para industrialização e não aplicada no referido processo','Devolve material recebido e não utilizado.','Confecção devolve sobras de tecido.','Orientação didática: fecha a entrada x.901.',1],
+['905','Remessa para depósito fechado ou armazém geral','Envia mercadoria para guarda em armazém.','Empresa envia estoque ao armazém geral.','Orientação didática: em geral não incidência ou suspensão, conforme a UF.',1],
+['906','Retorno de mercadoria depositada em depósito fechado ou armazém geral','Armazém devolve a mercadoria ao depositante.','Armazém devolve os grãos ao produtor.','Orientação didática: fecha a entrada x.905.',1],
+['908','Remessa de bem por conta de contrato de comodato','Empresta bem gratuitamente.','Fornecedor cede freezer ao bar.','Orientação didática: em geral não incidência (Súmula 573 do STF), conforme a UF.',1],
+['909','Retorno de bem recebido por conta de contrato de comodato','Devolve o bem recebido em comodato.','Bar devolve o freezer ao fornecedor.','Orientação didática: fecha a entrada x.908.',1],
+['914','Remessa de mercadoria ou bem para exposição ou feira','Envia produtos para expor em feira.','Indústria leva máquinas para uma feira.','Orientação didática: tratamento varia conforme a UF e o retorno.',1],
+['922','Lançamento efetuado a título de simples faturamento decorrente de venda para entrega futura','Fatura a venda antes da entrega física.','Venda faturada em março com entrega em maio.','Orientação didática: em geral sem destaque de ICMS no faturamento; confira a UF.',1],
+['927','Lançamento efetuado a título de baixa de estoque decorrente de perda, roubo ou deterioração','Registra a baixa de estoque perdido, roubado ou deteriorado.','Baixa de produtos vencidos.','Orientação didática: em geral exige estorno do crédito; confira a UF.',0],
+['949','Outra saída de mercadoria ou prestação de serviço não especificada','Saída que não tem CFOP próprio.','Caso sem código específico.','Depende do caso; evite quando houver CFOP próprio.',1]
+];
+const SAI6_ONLY=[
+['404','Venda de mercadoria sujeita a substituição tributária, cujo imposto já tenha sido retido anteriormente','Revenda interestadual de item com ST já retida.','Atacadista vende a cliente de outro estado.','Sem nova retenção; ST já recolhido.']
+];
+const EXT_OUT=[
+['101','Venda de produção do estabelecimento','Indústria exporta o que fabricou.','Fábrica exporta móveis.','Imunidade de ICMS e IPI na exportação.'],
+['102','Venda de mercadoria adquirida ou recebida de terceiros','Comércio exporta mercadoria que comprou.','Empresa exporta café comprado de produtores.','Imunidade de ICMS na exportação.'],
+['127','Venda de produção do estabelecimento sob o regime de drawback','Exporta produto feito com insumo importado em suspensão.','Exporta camisas feitas com tecido importado.','Regime de drawback com tributos suspensos.'],
+['501','Exportação de mercadorias recebidas com fim específico de exportação','Trading ou comercial exportadora exporta o que recebeu com fim específico (x.501/x.502).','Comercial exportadora embarca o café recebido do produtor.','Orientação didática: imunidade de ICMS na exportação, com controles do fim específico.'],
+['551','Venda de bem do ativo imobilizado','Vende bem do ativo ao exterior.','Vende máquina usada a um cliente no exterior.','Regras de exportação de bens.'],
+['949','Outra saída de mercadoria ou prestação de serviço não especificada','Saída ao exterior sem CFOP próprio.','Caso raro.','Depende do caso.']
+];
+const TRANSP=[
+['5.351','Prestação de serviço de transporte para execução de serviço da mesma natureza','Transportadora que subcontrata outro transportador.','Redespacho de cargas.','ICMS sobre o frete.'],
+['5.352','Prestação de serviço de transporte a estabelecimento industrial','Frete prestado a uma indústria.','Transportadora entrega carga para uma fábrica.','ICMS sobre o frete.'],
+['5.353','Prestação de serviço de transporte a estabelecimento comercial','Frete prestado a uma empresa comercial.','Transportadora leva cargas de um atacado.','ICMS sobre o frete.'],
+['5.354','Prestação de serviço de transporte a prestador de serviço de comunicação','Frete prestado a empresa de comunicação.','Entrega de equipamentos a uma operadora.','ICMS sobre o frete.'],
+['5.355','Prestação de serviço de transporte a geradora ou distribuidora de energia elétrica','Frete a empresa de energia.','Entrega de transformadores.','ICMS sobre o frete.'],
+['5.356','Prestação de serviço de transporte a produtor rural','Frete prestado a produtor rural.','Transporte de insumos à fazenda.','ICMS sobre o frete.'],
+['5.357','Prestação de serviço de transporte a não contribuinte','Frete prestado a pessoa física ou não contribuinte.','Transporte de mudança residencial.','ICMS sobre o frete.'],
+['5.359','Prestação de serviço de transporte a contribuinte ou a não contribuinte quando a mercadoria transportada está dispensada de emissão de nota fiscal','Frete de mercadoria dispensada de nota fiscal.','Transporte de carga que a legislação dispensa de NF.','ICMS sobre o frete, conforme a UF.'],
+['5.360','Prestação de serviço de transporte a contribuinte substituto em relação ao serviço de transporte','Frete em que o tomador é o responsável (substituto) pelo ICMS do transporte.','Autônomo presta frete a indústria responsável pelo ICMS.','ICMS retido pelo tomador, conforme a UF.'],
+['1.360','Aquisição de serviço de transporte por contribuinte substituto em relação ao serviço de transporte','Tomador que responde pelo ICMS do frete contratado.','Indústria contrata autônomo e recolhe o ICMS do frete.','ICMS do frete sob responsabilidade do tomador, conforme a UF.'],
+['1.351','Aquisição de serviço de transporte para execução de serviço da mesma natureza','Você contrata frete que será repassado na mesma atividade.','Transportadora contrata subcontratado.','Crédito de ICMS conforme regra.'],
+['1.352','Aquisição de serviço de transporte por estabelecimento industrial','Indústria contrata frete.','Fábrica paga frete de matéria-prima.','Crédito de ICMS do frete, se tributado.'],
+['1.353','Aquisição de serviço de transporte por estabelecimento comercial','Comércio contrata frete.','Loja paga frete de uma compra.','Crédito de ICMS do frete, se tributado.'],
+['1.354','Aquisição de serviço de transporte por prestador de serviço de comunicação','Empresa de comunicação contrata frete.','Operadora paga frete de equipamentos.','Conforme regra do estado.'],
+['1.355','Aquisição de serviço de transporte por geradora ou distribuidora de energia elétrica','Empresa de energia contrata frete.','Distribuidora paga frete de materiais.','Conforme regra do estado.'],
+['1.356','Aquisição de serviço de transporte por produtor rural','Produtor rural contrata frete.','Fazenda paga frete da colheita.','Conforme regra do estado.']
+];
+const EXTRA6=[
+['107','Venda de produção do estabelecimento, destinada a não contribuinte','Indústria vende a consumidor final ou a quem não é contribuinte do ICMS, em outro estado.','Fábrica vende pela internet a uma pessoa física de outro estado.','Pode gerar DIFAL; ICMS e IPI conforme o caso.'],
+['108','Venda de mercadoria adquirida ou recebida de terceiros, destinada a não contribuinte','Loja vende a consumidor final de outra UF.','Loja virtual de SP vende para cliente de MG.','Costuma exigir DIFAL e partilha entre os estados.'],
+['109','Venda de produção do estabelecimento destinada à Zona Franca de Manaus ou Áreas de Livre Comércio','Venda de produto fabricado para empresa na ZFM.','Fábrica vende componentes a empresa de Manaus.','Benefícios fiscais específicos; confira a legislação.'],
+['110','Venda de mercadoria de terceiros destinada à Zona Franca de Manaus ou Áreas de Livre Comércio','Revenda para empresa na ZFM.','Atacadista vende produtos comprados de terceiros para Manaus.','Benefícios fiscais específicos; confira a legislação.']
+];
+const EXTRA56=[
+['929','Lançamento efetuado em decorrência de emissão de documento fiscal relativo a operação também registrada em equipamento de cupom fiscal','Registra na escrita a operação que já passou por cupom fiscal e depois recebeu NF-e.','Cliente pediu nota depois de comprar com cupom.','Não gera novo imposto; só evita duplicidade. O ECF foi substituído pela NFC-e ou pelo SAT na maioria das UFs.'],
+['933','Prestação de serviço tributado pelo ISSQN','Nota de mercadoria que inclui serviço tributado pelo ISS.','Venda de peça com instalação, quando o serviço é do ISS.','ISS sobre o serviço, ICMS sobre a mercadoria, conforme regra.']
+];
+const FLOW=[
+ {n:1,t:'Venda fechada',s:'A operação acontece',c:'#4F8BFF',d:'O pedido é aprovado. Aqui se define a operação (venda, remessa, devolução), o destinatário e a forma de frete.',tags:['Operação','Natureza']},
+ {n:2,t:'Geração do XML',s:'O ERP monta a nota',c:'#2DD4BF',d:'O sistema preenche CFOP, NCM, CST, alíquotas, finalidade, tipo e destino. Cada item recebe seus impostos.',tags:['CFOP','CST','ICMS','IPI']},
+ {n:3,t:'Assinatura digital',s:'Certificado A1 ou A3',c:'#A58BFF',d:'O XML é assinado com o certificado digital da empresa. Sem assinatura válida a SEFAZ não recebe a nota.',tags:['Certificado']},
+ {n:4,t:'Envio à SEFAZ',s:'Validação automática',c:'#FFC53D',d:'A SEFAZ valida schema, regras de cadastro, tributação e consistência. Rejeição: erro de validação, a nota não existe e pode ser corrigida e reenviada com o mesmo número. Denegação: irregularidade cadastral do emitente ou destinatário, a nota fica registrada e o número não pode ser reutilizado.',tags:['Rejeição','Denegação']},
+ {n:5,t:'Autorização',s:'Protocolo e chave',c:'#4ADE80',d:'A nota recebe o protocolo de autorização e a chave de acesso de 44 posições. A partir daqui a mercadoria pode circular.',tags:['Protocolo','Chave 44']},
+ {n:6,t:'DANFE e XML',s:'Entrega ao cliente',c:'#FF8A3D',d:'O DANFE acompanha a carga e o XML é enviado ao destinatário. Emitente e destinatário guardam o XML pelo prazo legal (referência usual: 5 anos).',tags:['DANFE','XML']},
+ {n:7,t:'Transporte',s:'CT-e e MDF-e',c:'#F472B6',d:'A transportadora emite o CT-e do frete e o MDF-e agrupa as cargas do veículo. As chaves das NF-e ficam vinculadas.',tags:['CT-e','MDF-e']},
+ {n:8,t:'Recebimento',s:'Manifestação do destinatário',c:'#38BDF8',d:'O destinatário confere a mercadoria e pode registrar ciência, confirmação, desconhecimento ou operação não realizada.',tags:['Manifestação']},
+ {n:9,t:'Pós-emissão',s:'Correções e ajustes',c:'#F0A0A0',d:'Se algo estiver errado: CC-e para texto e dados, cancelamento dentro do prazo, nota complementar para valores e inutilização de números perdidos.',tags:['CC-e','Cancelamento','Inutilização']}
+];
+const GLOS=[
+['NCM','Nomenclatura Comum do Mercosul','Código de 8 dígitos que classifica o produto. Define IPI e influencia ICMS, PIS e COFINS.'],
+['CFOP','Código Fiscal de Operações e Prestações','Código de 4 dígitos que descreve a operação de cada item.'],
+['CST','Código de Situação Tributária','Como o imposto foi tratado no item, no regime normal.'],
+['CSOSN','Código de Situação da Operação no Simples','Equivalente do CST para empresas do Simples Nacional.'],
+['SEFAZ','Secretaria da Fazenda','Órgão estadual que autoriza notas e recebe eventos.'],
+['DANFE','Documento Auxiliar da NF-e','Versão impressa que acompanha a mercadoria.'],
+['DACTE','Documento Auxiliar do CT-e','Versão impressa do conhecimento de transporte.'],
+['MDF-e','Manifesto de Documentos Fiscais','Agrupa os documentos de uma viagem de transporte.'],
+['ST','Substituição Tributária','Um contribuinte recolhe o ICMS da cadeia inteira, de forma antecipada.'],
+['DIFAL','Diferencial de Alíquota','Diferença entre a alíquota interna do destino e a interestadual.'],
+['SPED','Sistema Público de Escrituração Digital','Conjunto de arquivos que a empresa envia ao fisco.'],
+['EFD','Escrituração Fiscal Digital','Arquivo mensal com entradas, saídas e apuração de ICMS e IPI.'],
+['TIPI','Tabela de Incidência do IPI','Lista de alíquotas de IPI por NCM.'],
+['XML','Arquivo da nota','Documento eletrônico que tem validade jurídica.'],
+['CIF','Cost, Insurance and Freight','No comércio exterior é um Incoterm: o vendedor paga frete e seguro até o porto de destino. No mercado interno, o termo é usado informalmente para frete por conta do remetente (modFrete 0).'],
+['FOB','Free on Board','No comércio exterior é um Incoterm: o vendedor entrega a mercadoria a bordo no porto de embarque. No mercado interno, o termo é usado informalmente para frete por conta do destinatário (modFrete 1).'],
+['ISS','Imposto sobre Serviços','Imposto municipal sobre serviços. Será substituído gradualmente pelo IBS entre 2029 e 2032 e extinto em 2033.'],
+['IBS','Imposto sobre Bens e Serviços','Novo imposto de estados e municípios.'],
+['CBS','Contribuição sobre Bens e Serviços','Novo tributo federal que substitui PIS e COFINS.'],
+['NFC-e','Nota Fiscal de Consumidor Eletrônica','Modelo 65, usado no varejo.'],
+['NF-e','Nota Fiscal Eletrônica','Modelo 55. Documento eletrônico de circulação de mercadorias, autorizado pela SEFAZ.'],
+['CT-e','Conhecimento de Transporte Eletrônico','Modelo 57. Documento do transportador para o serviço de frete.'],
+['NFS-e','Nota Fiscal de Serviços Eletrônica','Documento de prestação de serviços. Com o padrão nacional, segue leiaute único.'],
+['CEST','Código Especificador da Substituição Tributária','Código de 7 dígitos que identifica mercadorias sujeitas a ST ou antecipação (Convênio ICMS 142/18).'],
+['FCP','Fundo de Combate à Pobreza','Adicional de ICMS previsto por algumas UFs para certos produtos.'],
+['IS','Imposto Seletivo','Tributo federal da reforma sobre bens e serviços prejudiciais à saúde ou ao meio ambiente. Início previsto em 2027.'],
+['ICMS','Imposto sobre Circulação de Mercadorias e Serviços','Imposto estadual sobre mercadorias, transporte interestadual e intermunicipal e comunicação.'],
+['IPI','Imposto sobre Produtos Industrializados','Imposto federal sobre industrializados. Alíquotas zeradas a partir de 2027, salvo exceções da ZFM.'],
+['PIS/COFINS','Contribuições federais sobre receita','Serão substituídas pela CBS a partir de 2027.'],
+['CIAP','Controle de Crédito de ICMS do Ativo Permanente','Controle do crédito de ICMS de bens do ativo, apropriado em 48 parcelas.'],
+['EFD-Contribuições','Escrituração Fiscal Digital de PIS e COFINS','Arquivo do SPED com a apuração de PIS e COFINS.'],
+['CONFAZ','Conselho Nacional de Política Fazendária','Reúne as UFs e aprova convênios de ICMS e, com a RFB, ajustes SINIEF.'],
+['SINIEF','Sistema Nacional Integrado de Informações Econômico-Fiscais','Base das normas de documentos fiscais (convênios e ajustes SINIEF).'],
+['cClassTrib','Código de classificação tributária do IBS/CBS','Campo da NF-e na Reforma Tributária que, com o CST do IBS/CBS, indica o tratamento tributário do item.']
+];
+const QUIZ=[
+ {q:'Um cliente de outro estado compra uma mercadoria que você revende. Qual CFOP usar?',o:['5.102','6.102','1.102','7.102'],a:1,e:'Saída, para outro estado e venda de mercadoria de terceiros: 6.102.'},
+ {q:'O que o primeiro dígito do CFOP indica?',o:['O valor do imposto','O sentido e o destino da operação','A alíquota de ICMS','O regime tributário'],a:1,e:'1, 2 e 3 são entradas; 5, 6 e 7 são saídas, com destino estadual, interestadual ou exterior.'},
+ {q:'A nota saiu com o peso bruto errado. O que fazer?',o:['Emitir CC-e','Emitir nota complementar','Inutilizar a nota','Nada, não dá para corrigir'],a:0,e:'Peso e volume são dados que a CC-e pode corrigir. Valores, não.'},
+ {q:'Quantas posições tem a chave de acesso da NF-e?',o:['20','36','44','50'],a:2,e:'São 44 posições: UF, ano e mês, CNPJ, modelo, série, número, forma de emissão, código e dígito verificador. Com o CNPJ alfanumérico a chave pode ter letras, mas o tamanho não muda.'},
+ {q:'Uma loja vende uma TV a consumidor final não contribuinte de outro estado. Qual par CFOP e cuidado faz mais sentido?',o:['5.102 sem DIFAL','6.102 com DIFAL','6.108 e avaliar o DIFAL','7.102 com imunidade'],a:2,e:'Venda interestadual de mercadoria de terceiros a não contribuinte: 6.108. A operação exige avaliar o DIFAL devido à UF de destino (EC 87/2015 e LC 190/2022).'},
+ {q:'A nota saiu com a quantidade errada. A CC-e resolve?',o:['Sim, sempre','Não: quantidade altera o valor da operação','Sim, se o cliente concordar','Só no mesmo dia'],a:1,e:'A CC-e não pode corrigir variáveis que determinam o imposto, como quantidade, preço e base (Convênio s/nº de 1970, art. 7º, §1º-A). O caminho é cancelamento dentro do prazo, nota complementar ou devolução, conforme o caso.'},
+ {q:'Quem emite o CT-e?',o:['O vendedor','O comprador','O transportador','A SEFAZ'],a:2,e:'O CT-e é o documento do prestador do serviço de transporte.'},
+ {q:'Qual imposto é federal e incide sobre produtos industrializados?',o:['ICMS','ISS','IPI','IBS'],a:2,e:'IPI é federal. ICMS é estadual e ISS é municipal.'},
+ {q:'Você pulou o número 1043 sem emitir nota. O que fazer?',o:['Cancelar a nota 1043','Inutilizar a numeração','Emitir CC-e','Ignorar'],a:1,e:'Inutilização serve para números que nunca viraram nota autorizada.'}
+];
+/* ===== base ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const svg=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n]+'</svg>';
+const GCOL={'1':'#4F8BFF','2':'#2DD4BF','3':'#A58BFF','5':'#F43F5E','6':'#FFC53D','7':'#4ADE80','T':'#F472B6'};
+const CF=[];
+function add(code,desc,use,ex,tax,g,pair){CF.push({code,desc,use,ex,tax,g,pair})}
+ENT.forEach(([s,d,u,e,t,m])=>{add('1.'+s,d,u,e,t,'1',m?'2.'+s:null);if(m)add('2.'+s,d,u,e,t,'2','1.'+s)});
+EXT_IN.forEach(([s,d,u,e,t])=>add('3.'+s,d,u,e,t,'3',null));
+SAI.forEach(([s,d,u,e,t,m])=>{add('5.'+s,d,u,e,t,'5',m?'6.'+s:null);if(m)add('6.'+s,d,u,e,t,'6','5.'+s)});
+SAI6_ONLY.forEach(([s,d,u,e,t])=>add('6.'+s,d,u,e,t,'6',null));
+EXTRA6.forEach(([s,d,u,e,t])=>add('6.'+s,d,u,e,t,'6',null));
+EXTRA56.forEach(([s,d,u,e,t])=>{add('5.'+s,d,u,e,t,'5','6.'+s);add('6.'+s,d,u,e,t,'6','5.'+s)});
+EXT_OUT.forEach(([s,d,u,e,t])=>add('7.'+s,d,u,e,t,'7',null));
+TRANSP.forEach(([c,d,u,e,t])=>{const m=(c[0]==='5'?'6':'2')+c.slice(1);add(c,d,u,e,t,'T',m);add(m,d,u,e,t,'T',c)});
+CF.sort((a,b)=>a.code.localeCompare(b.code));
+const byCode=Object.fromEntries(CF.map(x=>[x.code,x]));
+const D1={'1':['Entrada','dentro do estado'],'2':['Entrada','de outro estado'],'3':['Entrada','do exterior'],'5':['Saída','dentro do estado'],'6':['Saída','para outro estado'],'7':['Saída','para o exterior']};
+/* Família pela faixa oficial (2º e 3º dígitos) — tabela CFOP, títulos de grupo */
+const FAM={
+ E:{'10':'Compras para industrialização, produção rural, comercialização ou prestação de serviços','11':'Compras para industrialização, produção rural, comercialização ou prestação de serviços','12':'Compras para industrialização, produção rural, comercialização ou prestação de serviços','15':'Transferências para industrialização, produção rural, comercialização ou prestação de serviços','20':'Devoluções de vendas de produção própria, de terceiros ou anulações de valores','21':'Devoluções de vendas de produção própria, de terceiros ou anulações de valores','25':'Compras de energia elétrica','30':'Aquisições de serviços de comunicação','35':'Aquisições de serviços de transporte','36':'Aquisições de serviços de transporte','40':'Entradas de mercadorias sujeitas ao regime de substituição tributária','41':'Entradas de mercadorias sujeitas ao regime de substituição tributária','45':'Sistemas de integração','50':'Entradas de mercadorias remetidas para formação de lote ou com fim específico de exportação e eventuais devoluções','55':'Operações com bens de ativo imobilizado e materiais para uso ou consumo','60':'Créditos e ressarcimentos de ICMS','65':'Entradas de combustíveis, derivados ou não de petróleo, e lubrificantes','66':'Entradas de combustíveis, derivados ou não de petróleo, e lubrificantes','90':'Outras entradas de mercadorias ou aquisições de serviços','91':'Outras entradas de mercadorias ou aquisições de serviços','92':'Outras entradas de mercadorias ou aquisições de serviços','93':'Outras entradas de mercadorias ou aquisições de serviços','94':'Outras entradas de mercadorias ou aquisições de serviços'},
+ S:{'10':'Vendas de produção própria ou de terceiros','11':'Vendas de produção própria ou de terceiros','12':'Vendas de produção própria ou de terceiros','15':'Transferências de produção própria ou de terceiros','20':'Devoluções de compras para industrialização, produção rural, comercialização ou anulações de valores','21':'Devoluções de compras para industrialização, produção rural, comercialização ou anulações de valores','25':'Vendas de energia elétrica','30':'Prestações de serviços de comunicação','35':'Prestações de serviços de transporte','36':'Prestações de serviços de transporte','40':'Saídas de mercadorias sujeitas ao regime de substituição tributária','41':'Saídas de mercadorias sujeitas ao regime de substituição tributária','45':'Sistemas de integração','50':'Remessas com fim específico de exportação e eventuais devoluções','55':'Operações com bens de ativo imobilizado e materiais para uso ou consumo','60':'Créditos e ressarcimentos de ICMS','65':'Saídas de combustíveis, derivados ou não de petróleo, e lubrificantes','66':'Saídas de combustíveis, derivados ou não de petróleo, e lubrificantes','90':'Outras saídas de mercadorias ou prestações de serviços','91':'Outras saídas de mercadorias ou prestações de serviços','92':'Outras saídas de mercadorias ou prestações de serviços','93':'Outras saídas de mercadorias ou prestações de serviços','94':'Outras saídas de mercadorias ou prestações de serviços'}};
+function fam(code){const d=String(code).replace(/\D/g,'');if(d.length<3||!D1[d[0]])return null;return FAM[+d[0]<5?'E':'S'][d.slice(1,3)]||null}
+const famLabel=code=>fam(code)||'Faixa não identificada nesta referência — consulte a tabela oficial';
+/* ===== tema, reveal, stats ===== */
+(function(){
+  try{const t=localStorage.getItem('mf-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+  $('#theme').onclick=()=>{
+    const cur=document.documentElement.dataset.theme||'dark';
+    const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;
+    try{localStorage.setItem('mf-theme',n)}catch(e){}cloudPush('mf-theme',n);
+  };
+  const els=document.querySelectorAll('.rev');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+    els.forEach(e=>io.observe(e));
+  }else els.forEach(e=>e.classList.add('in'));
+  const S=[[TOPICS.length,'temas no mapa'],[CF.length,'CFOPs cadastrados'],[FLOW.length,'etapas da NF-e'],[QUIZ.length,'perguntas no quiz']];
+  $('#stats').innerHTML=S.map(([n,l])=>'<div class="stat"><b>'+n+'</b><span>'+l+'</span></div>').join('');
+  $('#cfn').textContent=CF.length;
+})();
+/* ===== modal (foco preso, ESC, retorno de foco, abas com setas) ===== */
+let lastFocus=null;
+const BG=()=>[document.querySelector('nav.nav'),document.querySelector('header.hero'),document.querySelector('main'),document.querySelector('footer')].filter(Boolean);
+function closeModal(){
+  $('#layer').innerHTML='';document.body.style.overflow='';
+  BG().forEach(el=>{el.removeAttribute('inert');el.removeAttribute('aria-hidden')});
+  if(lastFocus&&lastFocus.isConnected&&lastFocus.focus)lastFocus.focus();
+}
+document.addEventListener('keydown',e=>{
+  const m=document.querySelector('#layer .modal');if(!m)return;
+  if(e.key==='Escape'){e.preventDefault();closeModal();return}
+  if(e.key==='Tab'){
+    const f=[...m.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);
+    if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+    else if(!m.contains(document.activeElement)){e.preventDefault();a.focus()}
+  }
+});
+function openModal(o){
+  if(!$('#layer').firstChild)lastFocus=document.activeElement;
+  const st=o.start||0;
+  const tabs=o.tabs.length>1?'<div class="tabs" role="tablist" aria-label="Seções">'+o.tabs.map((t,i)=>'<button class="tab" role="tab" id="mtab'+i+'" aria-controls="mb" data-i="'+i+'" aria-selected="'+(i===st)+'" tabindex="'+(i===st?0:-1)+'">'+t.label+'</button>').join('')+'</div>':'';
+  $('#layer').innerHTML='<div class="veil" id="veil"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle" style="--c:'+o.c+'">'
+    +'<div class="mh">'+o.icon+'<div><small class="ct" style="--c:'+o.c+'">'+o.small+'</small><h3 id="mtitle">'+o.title+'</h3></div><button class="x" id="mx" aria-label="Fechar">&times;</button></div>'
+    +tabs+'<div class="mb" id="mb"'+(o.tabs.length>1?' role="tabpanel" tabindex="0"':'')+'></div><div class="mf" id="mf">'+(o.footer||'')+'</div></div></div>';
+  document.body.style.overflow='hidden';
+  BG().forEach(el=>{el.setAttribute('inert','');el.setAttribute('aria-hidden','true')});
+  const tb=[...document.querySelectorAll('.tab')];
+  const show=(i,focus)=>{$('#mb').innerHTML=o.tabs[i].html;$('#mb').scrollTop=0;if(tb.length)$('#mb').setAttribute('aria-labelledby','mtab'+i);
+    tb.forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;if(on&&focus)b.focus()});if(o.mount)o.mount(i)};
+  tb.forEach(b=>{b.onclick=()=>show(+b.dataset.i);b.onkeydown=e=>{const k=e.key,i=+b.dataset.i,n=tb.length;let j=null;
+    if(k==='ArrowRight')j=(i+1)%n;else if(k==='ArrowLeft')j=(i+n-1)%n;else if(k==='Home')j=0;else if(k==='End')j=n-1;
+    if(j!==null){e.preventDefault();show(j,true)}}});
+  $('#veil').onclick=e=>{if(e.target.id==='veil')closeModal()};
+  $('#mx').onclick=closeModal;
+  show(st);
+  if(o.footMount)o.footMount();
+  $('#mx').focus();
+}
+function blk(b){
+  let h='<h4 class="ct">'+b.h+'</h4>';
+  if(b.p)h+='<p>'+b.p+'</p>';
+  if(b.ul)h+='<ul>'+b.ul.map(i=>'<li>'+i+'</li>').join('')+'</ul>';
+  if(b.ol)h+='<ol>'+b.ol.map(i=>'<li>'+i+'</li>').join('')+'</ol>';
+  if(b.table)h+='<div class="tw"><table><thead><tr>'+b.table.head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+b.table.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  return h;
+}
+function openTopic(id,start){
+  const i=TOPICS.findIndex(t=>t.id===id),t=TOPICS[i];
+  const prev=TOPICS[(i+TOPICS.length-1)%TOPICS.length],next=TOPICS[(i+1)%TOPICS.length];
+  const tabs=[
+   {label:'Resumo',html:'<p style="font-size:17px">'+t.lead+'</p><div class="facts">'+t.facts.map(f=>'<div class="fact"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('')+'</div><div class="call tip"><b class="ct" style="--c:#4ADE80">Dica</b>'+t.tip+'</div>'},
+   {label:'Detalhes',html:t.det.map(blk).join('')},
+   {label:'Na prática',html:'<div class="call"><b class="ct">Exemplo</b>'+t.ex+'</div>'+t.how.map(blk).join('')+(t.cta?'<button class="btn main" id="gocfop" style="margin-top:10px">Abrir explorador de CFOP</button>':'')},
+   {label:'Cuidados',html:'<h4 class="ct">Erros comuns</h4>'+t.care.map(c=>'<div class="call bad"><b class="ct" style="--c:#F43F5E">Evite</b>'+c+'</div>').join('')+(t.note?'<p class="note">'+t.note+'</p>':'')}
+  ];
+  const foot='<button class="nv" id="pv" aria-label="Tema anterior: '+esc(prev.label)+'">&larr;</button><div class="rel">'
+    +t.rel.map(r=>{const x=TOPICS.find(y=>y.id===r);return '<button data-r="'+r+'" style="--c:'+x.c+'">'+x.label+'</button>'}).join('')
+    +'</div><button class="nv" id="nx" aria-label="Próximo tema: '+esc(next.label)+'">&rarr;</button>';
+  openModal({c:t.c,icon:'<span class="ico" style="--c:'+t.c+'">'+svg(t.id)+'</span>',small:t.tag,title:t.label,tabs,footer:foot,start:start||0,
+    mount:()=>{const g=$('#gocfop');if(g)g.onclick=()=>{closeModal();$('#cfop').scrollIntoView({behavior:'smooth'})}},
+    footMount:()=>{$('#pv').onclick=()=>openTopic(prev.id);$('#nx').onclick=()=>openTopic(next.id);
+      document.querySelectorAll('.rel button').forEach(b=>b.onclick=()=>openTopic(b.dataset.r))}});
+}
+/* ===== mapa mental ===== */
+(function(){
+  const n=TOPICS.length;let paths='',nodes='';
+  TOPICS.forEach((t,i)=>{
+    const a=(i/n)*Math.PI*2-Math.PI/2,x=50+39*Math.cos(a),y=50+40*Math.sin(a);
+    const mx=50+(x-50)*.5,my=50+(y-50)*.5+(i%2?4:-4);
+    paths+='<path data-id="'+t.id+'" style="stroke:'+t.c+'" d="M50 50 Q '+mx.toFixed(1)+' '+my.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+'"/>';
+    nodes+='<button class="node" data-id="'+t.id+'" style="--c:'+t.c+';left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%"><span class="ico">'+svg(t.id)+'</span><span><b>'+t.label+'</b><small>'+t.sub+'</small></span></button>';
+  });
+  $('#orbit').innerHTML='<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+paths+'</svg><div class="core"><div><b>FISCAL</b><br><small>'+n+' temas conectados</small></div></div>'+nodes;
+  document.querySelectorAll('.node').forEach(b=>{
+    const p=()=>document.querySelector('path[data-id="'+b.dataset.id+'"]');
+    b.onclick=()=>openTopic(b.dataset.id);
+    ['mouseenter','focus'].forEach(e=>b.addEventListener(e,()=>p()&&p().classList.add('on')));
+    ['mouseleave','blur'].forEach(e=>b.addEventListener(e,()=>p()&&p().classList.remove('on')));
+  });
+})();
+/* ===== CFOP ===== */
+let grp='all',q='',lim=36;
+const GL=[['all','Todos','Todos os códigos cadastrados neste guia (seleção de uso frequente, não a tabela completa). Escolha um grupo ou use a busca.'],['1','1.xxx Entrada no estado','Mercadorias e serviços que entram, vindos de fornecedores do mesmo estado.'],['2','2.xxx Entrada de outro estado','Entradas de fornecedores de outras UFs. As descrições espelham o grupo 1.'],['3','3.xxx Importação','Entradas do exterior.'],['5','5.xxx Saída no estado','Saídas para destinatários do mesmo estado.'],['6','6.xxx Saída para outro estado','Saídas interestaduais. As descrições espelham o grupo 5.'],['7','7.xxx Exportação','Saídas para o exterior.'],['T','Transporte','Prestação e aquisição de frete, usados com o CT-e.']];
+$('#gchips').innerHTML=GL.map(g=>'<button class="fchip" data-g="'+g[0]+'" style="--c:'+(GCOL[g[0]]||'#94A3B8')+'">'+g[1]+'</button>').join('');
+document.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{grp=b.dataset.g;lim=36;drawCf()});
+$('#q').oninput=e=>{q=e.target.value;lim=36;drawCf()};
+$('#more').onclick=()=>{lim+=36;drawCf()};
+function drawCf(){
+  document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===grp)));
+  $('#ginfo').textContent=GL.find(g=>g[0]===grp)[2];
+  const t=norm(q.trim()),td=t.replace(/[^0-9]/g,''),isCode=/^[0-9.\s]+$/.test(t);
+  const list=CF.filter(x=>(grp==='all'||x.g===grp)&&(!t||(isCode?x.code.replace('.','').startsWith(td)||x.code.replace('.','').includes(td):norm(x.desc+' '+x.use+' '+x.ex+' '+(fam(x.code)||'')).includes(t))));
+  const box=$('#cgrid');box.innerHTML='';
+  if(!list.length){box.innerHTML='<p class="ginfo">Nenhum CFOP encontrado entre os códigos cadastrados. Tente outro termo ou consulte a tabela oficial, já que este catálogo é uma seleção.</p>';$('#more').hidden=true;return}
+  list.slice(0,lim).forEach(x=>{
+    const b=document.createElement('button');b.className='cc';b.style.setProperty('--c',GCOL[x.g]);
+    const c=document.createElement('code');c.textContent=x.code;c.className='ct';
+    const s=document.createElement('span');s.textContent=x.desc;
+    const m=document.createElement('em');m.textContent=D1[x.code[0]].join(' · ');
+    b.append(c,s,m);b.onclick=()=>openCfop(x.code);box.append(b);
+  });
+  $('#more').hidden=list.length<=lim;
+  $('#more').textContent='Mostrar mais ('+(list.length-lim)+' restantes)';
+}
+function openCfop(code){
+  const x=byCode[code];if(!x)return;pushHistory(code);
+  const c=GCOL[x.g],d=D1[code[0]],p=x.pair?byCode[x.pair]:null;
+  const sim=CF.filter(y=>y.code!==code&&y.code.slice(2,4)===code.slice(2,4)&&y.code[0]===code[0]).slice(0,6);
+  const html='<p style="font-size:18px;font-weight:600;margin-bottom:6px">'+esc(x.desc)+'</p>'
+   +'<div class="badges"><span class="badge b-of">Descrição: tabela oficial de CFOP</span><span class="badge b-did">Uso e exemplo: explicação didática</span><span class="badge b-uf">Tributação: depende da UF e do regime</span></div>'
+   +'<div class="facts"><div class="fact"><b>'+d[0]+'</b><span>sentido</span></div><div class="fact"><b style="font-size:17px;line-height:1.3">'+d[1]+'</b><span>origem/destino</span></div><div class="fact"><b style="font-size:15px;line-height:1.3">'+esc(famLabel(code))+'</b><span>família (faixa '+code.slice(2,4)+'x)</span></div></div>'
+   +'<h4 class="ct">Quando usar</h4><p>'+esc(x.use)+'</p>'
+   +'<div class="call"><b class="ct">Exemplo ilustrativo</b>'+esc(x.ex)+'</div>'
+   +'<h4 class="ct">Orientação tributária (didática)</h4><p>'+esc(x.tax)+'</p>'
+   +(sim.length?'<h4 class="ct">Pode ser confundido com</h4><ul>'+sim.map(y=>'<li><button class="mini-btn" data-sim="'+y.code+'">'+y.code+'</button> '+esc(y.desc)+'</li>').join('')+'</ul>':'')
+   +'<h4 class="ct">Como ler o código</h4><div class="tw"><table><tbody><tr><td>'+code[0]+'</td><td>'+d.join(', ')+'</td></tr><tr><td>x.'+code.slice(2,4)+'x</td><td>'+esc(famLabel(code))+'</td></tr><tr><td>'+code.slice(4)+'</td><td>Operação específica dentro da faixa</td></tr></tbody></table></div>'
+   +'<div class="call bad"><b class="ct" style="--c:#F43F5E">Confira</b>Fonte: Anexo do Convênio s/nº de 15/12/1970 (tabela CFOP), com redação do Ajuste SINIEF 07/01 e alterações. Data de referência: nov/2026. Exemplos e orientações tributárias são ilustrativos e variam por estado, produto e regime.</div>';
+  openModal({c,icon:'<span class="ico" style="--c:'+c+';width:auto;padding:0 14px;font:700 24px var(--f-mono)">'+x.code+'</span>',small:'CFOP · '+(x.g==='T'?'Transporte':GL.find(g=>g[0]===x.g)[1]),title:esc(d[0]+', '+d[1]),tabs:[{label:'Detalhes',html}],
+    footer:'<div class="rel">'+(p?'<button data-p="'+p.code+'" style="--c:'+GCOL[p.g]+'">Correspondente: '+p.code+' ('+D1[p.code[0]].join(', ')+')</button>':'')+'<button data-cmp="'+code+'" style="--c:#38BDF8">Comparar</button></div><button class="btn" id="favCf">☆ Favoritar</button><button class="btn" id="cl">Fechar</button>',
+    mount:()=>document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>openCfop(b.dataset.sim)),
+    footMount:()=>{$('#cl').onclick=closeModal;const b=document.querySelector('[data-p]');if(b)b.onclick=()=>openCfop(b.dataset.p);
+      const cm=document.querySelector('[data-cmp]');cm.onclick=()=>{$('#cmp1').value=code;$('#cmp2').value=p?p.code:'';closeModal();$('#ferramentas').scrollIntoView({behavior:'smooth'});if(p)compare();else $('#cmp2').focus()};
+      const f=$('#favCf');if(f){const yes=getStore('mf-favs',[]).includes(code);f.textContent=yes?'★ Favoritado':'☆ Favoritar';f.setAttribute('aria-pressed',String(yes));f.onclick=()=>{toggleFavorite(code);const y=getStore('mf-favs',[]).includes(code);f.textContent=y?'★ Favoritado':'☆ Favoritar';f.setAttribute('aria-pressed',String(y))}}}});
+}
+drawCf();
+/* decodificador (família pela faixa oficial; não inventa descrição) */
+function decode(){
+  const v=$('#dec').value.replace(/\D/g,'').slice(0,4),o=$('#dout');
+  if(v.length<4){o.innerHTML='<div class="ddesc">Digite os 4 dígitos do CFOP. Exemplos: 5102 (venda interna de terceiros), 6108 (venda interestadual a não contribuinte), 1202 (devolução de venda), 5405 (venda com ST já retida).</div>';return}
+  const d=D1[v[0]],code=v[0]+'.'+v.slice(1),x=byCode[code];
+  if(!d){o.innerHTML='<div class="ddesc">O primeiro dígito deve ser 1, 2, 3, 5, 6 ou 7. Códigos iniciados em 4, 8, 9 ou 0 não existem na tabela de CFOP.</div>';return}
+  const f=fam(code);
+  const box=(b,s,c)=>'<div class="dbox" style="--c:'+c+'"><b>'+b+'</b><small>'+s+'</small></div>';
+  o.innerHTML=box(v[0],d[0]+', '+d[1],'#4F8BFF')+box(v.slice(1,3)+'x',esc(f||'Faixa não identificada'),'#FFC53D')+box(v[3],'Operação específica dentro da faixa','#2DD4BF')+box(code,'CFOP formatado','#F43F5E')
+   +'<div class="ddesc"><b>'+code+'</b>: '+(x?esc(x.desc)+' <span class="badge b-of" style="margin-left:6px">cadastrado neste guia</span> <button class="mini-btn" id="decOpen">Abrir detalhes</button>':'<b>não cadastrado neste guia.</b> A descrição não é exibida para não haver informação inventada. Consulte a tabela oficial de CFOP para confirmar se o código existe e qual é a descrição.')+'</div>';
+  const b=$('#decOpen');if(b)b.onclick=()=>openCfop(code);
+}
+$('#dec').oninput=decode;decode();
+/* ===== fluxo ===== */
+$('#flow').innerHTML=FLOW.map((f,i)=>'<button class="step" aria-expanded="false" aria-controls="fl'+i+'" style="--c:'+f.c+'"><span class="n" aria-hidden="true">'+f.n+'</span><b>'+f.t+'</b><small>'+f.s+'</small><span class="more2" id="fl'+i+'">'+f.d+'<span class="tags">'+f.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</span></span></button>').join('');
+document.querySelectorAll('.step').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true')));
+/* ===== simulador ===== */
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function sim(){
+  const g=id=>{const n=parseFloat($(id).value);return Number.isFinite(n)&&n>0?n:0};
+  const v=g('#s_v'),f=g('#s_f'),sg=g('#s_s'),ou=g('#s_o'),dc=g('#s_d'),ip=g('#s_i'),ic=g('#s_c'),inb=$('#s_b').checked;
+  const r2=n=>Math.round(n*100)/100;
+  const bruto=v+f+sg+ou,warn=dc>bruto;
+  const baseIpi=r2(Math.max(0,bruto-dc)),ipi=r2(baseIpi*ip/100),baseIcms=r2(baseIpi+(inb?ipi:0)),icms=r2(baseIcms*ic/100),tot=r2(baseIpi+ipi);
+  const r=(a,b,cl)=>'<div class="row"><span>'+a+'</span><b'+(cl?' class="ct" style="--c:'+cl+'"':'')+'>'+b+'</b></div>';
+  const memo='Base do IPI = produtos + frete + seguro + outras despesas − desconto incondicional\n= '+[v,f,sg,ou].map(brl).join(' + ')+' − '+brl(dc)+' = '+brl(baseIpi)
+   +'\nIPI = base × alíquota = '+brl(baseIpi)+' × '+ip+'% = '+brl(ipi)
+   +'\nBase do ICMS = '+brl(baseIpi)+(inb?' + IPI '+brl(ipi):' (IPI fora da base)')+' = '+brl(baseIcms)
+   +'\nICMS = base × alíquota = '+brl(baseIcms)+' × '+ic+'% = '+brl(icms)
+   +'\nTotal da nota = '+brl(baseIpi)+' + IPI '+brl(ipi)+' = '+brl(tot)
+   +'\n\nPremissas: ICMS "por dentro" (já contido nos valores); IPI "por fora"; frete, seguro e despesas cobrados do destinatário integram as bases (LC 87/96, art. 13, §1º); desconto incondicional excluído; sem ST, DIFAL, FCP, redução de base ou benefício.';
+  $('#sout').innerHTML=(warn?'<p class="status-note" style="border-left-color:#F43F5E">O desconto é maior que a soma dos valores. Revise os campos: a base foi limitada a zero.</p>':'')
+   +r('Produtos',brl(v))+r('Frete + seguro + outras',brl(f+sg+ou))+r('Desconto incondicional','− '+brl(dc))+r('Base do IPI',brl(baseIpi))+r('IPI',brl(ipi),'#4ADE80')+r('Base do ICMS',brl(baseIcms))+r('ICMS destacado',brl(icms),'#F43F5E')
+   +'<div class="row big"><span>Total da nota</span><b>'+brl(tot)+'</b></div>'
+   +'<details class="why"><summary>Mostrar memória de cálculo</summary><pre class="memo">'+esc(memo)+'</pre></details>'
+   +'<p class="note">O ICMS já está dentro do valor da operação, por isso não soma no total. O IPI é somado por fora. Simulação didática, não é apuração fiscal.</p>';
+}
+document.querySelectorAll('.sim input').forEach(i=>i.oninput=()=>{sim();setStore('mf-sim',simState())});applySim(rawGet('mf-sim'));sim();
+/* ===== glossário ===== */
+function gl(){
+  const t=norm($('#gq').value.trim());
+  $('#gl').innerHTML=GLOS.slice().sort((a,b)=>a[0].localeCompare(b[0])).filter(g=>!t||norm(g.join(' ')).includes(t)).map(g=>'<div class="term"><b>'+esc(g[0])+'</b><small>'+esc(g[1])+'</small><p>'+esc(g[2])+'</p></div>').join('')||'<p class="ginfo">Nenhuma sigla encontrada.</p>';
+}
+$('#gq').oninput=gl;gl();
+/* ===== quiz ===== */
+let qi=0,qs=0;
+function quiz(){
+  const b=$('#quizbox');
+  if(qi>=QUIZ.length){
+    const msg=qs===QUIZ.length?'Perfeito! Você domina o básico.':qs>=QUIZ.length-2?'Muito bem! Revise os temas que errou no mapa.':'Bom começo. Releia os painéis do mapa e tente de novo.';
+    const prevQ=getStore('mf-quiz',{}),bestQ=Math.max(prevQ.best||0,qs);setStore('mf-quiz',{best:bestQ,last:qs,total:QUIZ.length});
+    b.innerHTML='<div class="qbar"><i style="width:100%"></i></div><div class="score">'+qs+'/'+QUIZ.length+'</div><p style="text-align:center">'+msg+'</p><p style="text-align:center;color:var(--muted)">Melhor resultado: '+bestQ+'/'+QUIZ.length+'</p><div class="cta"><button class="btn main" id="qr">Refazer</button><a class="btn" href="#mapa">Voltar ao mapa</a></div>';
+    $('#qr').onclick=()=>{qi=0;qs=0;quiz()};return;
+  }
+  const q=QUIZ[qi];
+  b.innerHTML='<div class="qbar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><small class="eyebrow">Pergunta '+(qi+1)+' de '+QUIZ.length+'</small><p class="qq">'+q.q+'</p><div id="opts">'+q.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div><div id="qx"></div>';
+  document.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
+    const i=+btn.dataset.i;if(i===q.a)qs++;
+    document.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===q.a)o.classList.add('ok');else if(k===i)o.classList.add('no')});
+    $('#qx').innerHTML='<div class="exp"><b>'+(i===q.a?'Certo! ':'Quase. ')+'</b>'+q.e+'</div><button class="btn main" id="qn" style="margin-top:12px">'+(qi===QUIZ.length-1?'Ver resultado':'Próxima')+'</button>';
+    $('#qn').onclick=()=>{qi++;quiz()};$('#qn').focus();
+  });
+}
+quiz();
+
+
+/* ===== recursos ampliados: armazenamento local, assistente e checklists ===== */
+function getStore(k,fb){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(fb)?(Array.isArray(v)?v:fb):(v??fb)}catch(e){return fb}}
+function setStore(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}cloudPush(k,v)}
+/* ===== dados do usuário na nuvem (só com login) ===== */
+var CLOUD_KEYS=['mf-favs','mf-history','mf-check','mf-theme','mf-sim','mf-quiz'],cloudT={};
+function cloudPush(k,v){if(!window.MF_USER||!window.MF_CLOUD||CLOUD_KEYS.indexOf(k)<0)return;clearTimeout(cloudT[k]);cloudT[k]=setTimeout(function(){delete cloudT[k];window.MF_CLOUD.push(k,v).catch(function(){})},700)}
+function rawGet(k){try{const v=localStorage.getItem(k);if(v===null)return undefined;return k==='mf-theme'?v:JSON.parse(v)}catch(e){return undefined}}
+function rawSet(k,v){try{localStorage.setItem(k,k==='mf-theme'?v:JSON.stringify(v))}catch(e){}}
+function mergeKey(k,loc,cl){
+  if(cl===undefined||cl===null)return loc;if(loc===undefined||loc===null)return cl;
+  if(k==='mf-favs'||k==='mf-check')return Array.from(new Set([].concat(loc,cl)));
+  if(k==='mf-history')return Array.from(new Set([].concat(loc,cl))).slice(0,12);
+  if(k==='mf-quiz')return {best:Math.max(loc.best||0,cl.best||0),last:loc.last!=null?loc.last:cl.last,total:cl.total||loc.total};
+  return cl;
+}
+function simState(){const o={};['s_v','s_f','s_s','s_o','s_d','s_i','s_c'].forEach(id=>{o[id]=$('#'+id).value});o.s_b=$('#s_b').checked;return o}
+function applySim(o){if(!o||typeof o!=='object')return;['s_v','s_f','s_s','s_o','s_d','s_i','s_c'].forEach(id=>{if(o[id]!==undefined&&o[id]!==null&&isFinite(parseFloat(o[id])))$('#'+id).value=String(o[id])});if(typeof o.s_b==='boolean')$('#s_b').checked=o.s_b;sim()}
+function applyAll(){
+  const t=rawGet('mf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+  applySim(rawGet('mf-sim'));renderPersonal();renderChecklist();syncNote();
+}
+function syncNote(){const n=document.getElementById('syncNote');if(n)n.textContent=window.MF_USER?'Salvo na sua conta: favoritos, consultas, checklist, simulador e quiz acompanham você em qualquer aparelho.':'Entre na sua conta para salvar favoritos, histórico, checklist, simulador e quiz na nuvem. Sem login, ficam só neste navegador.'}
+document.addEventListener('mf-auth',async function(e){
+  const d=e.detail||{},u=d.user;
+  if(d.event==='SIGNED_OUT'){CLOUD_KEYS.concat(['mf-owner']).forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});applyAll();return}
+  if(!u||Object.keys(cloudT).length)return;
+  let cloud;try{cloud=await window.MF_CLOUD.pull()}catch(x){syncNote();return}
+  let owner;try{owner=localStorage.getItem('mf-owner')}catch(x){}
+  if(owner&&owner!==u.id)CLOUD_KEYS.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});
+  const same=owner===u.id;
+  CLOUD_KEYS.forEach(k=>{
+    const loc=rawGet(k),cl=cloud[k];
+    const m=same?(cl!==undefined?cl:loc):mergeKey(k,loc,cl);
+    if(m===undefined)return;
+    rawSet(k,m);
+    if(JSON.stringify(m)!==JSON.stringify(cl))window.MF_CLOUD.push(k,m).catch(function(){});
+  });
+  try{localStorage.setItem('mf-owner',u.id)}catch(x){}
+  applyAll();
+});
+function toggleFavorite(code){let a=getStore('mf-favs',[]);a=a.includes(code)?a.filter(x=>x!==code):[code,...a];setStore('mf-favs',a);renderPersonal()}
+function pushHistory(code){let a=getStore('mf-history',[]).filter(x=>x!==code);a.unshift(code);setStore('mf-history',a.slice(0,12));renderPersonal()}
+function renderPersonal(){
+ const fav=getStore('mf-favs',[]),his=getStore('mf-history',[]);
+ const row=(code,remove)=>{const x=byCode[code];if(!x)return '';return '<div class="mini-item"><div style="flex:1;min-width:0"><b>'+esc(code)+'</b><div style="font-size:12px;color:var(--muted)">'+esc(x.desc)+'</div></div><button class="mini-btn" data-open="'+esc(code)+'">Abrir</button>'+(remove?'<button class="mini-x" data-remove="'+esc(code)+'" aria-label="Remover '+esc(code)+' dos favoritos">×</button>':'')+'</div>'};
+ $('#favList').innerHTML=fav.length?fav.map(x=>row(x,true)).join(''):'<p class="ginfo">Nenhum favorito salvo.</p>';
+ $('#historyList').innerHTML=his.length?his.map(x=>row(x,false)).join(''):'<p class="ginfo">Nenhuma consulta recente.</p>';
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCfop(b.dataset.open));
+ document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{setStore('mf-favs',getStore('mf-favs',[]).filter(x=>x!==b.dataset.remove));renderPersonal()});
+}
+$('#historyClear').onclick=()=>{setStore('mf-history',[]);renderPersonal()};
+const checkItems=['Confirmar cadastro e situação do emitente/destinatário','Validar descrição, quantidade, unidade e NCM do item','Conferir origem, destino e finalidade da operação','Validar CFOP por item e natureza da operação','Conferir CST/CSOSN e tributação aplicável','Revisar bases, alíquotas, benefícios e retenções','Validar transporte, volumes, peso e documentos vinculados','Conferir XML, totais, endereço e dados antes da autorização'];
+function renderChecklist(){const done=getStore('mf-check',[]);$('#checklist').innerHTML=checkItems.map((x,i)=>'<label class="mini-item"><input type="checkbox" data-check="'+i+'" '+(done.includes(i)?'checked':'')+'><span>'+x+'</span></label>').join('');const n=done.length;$('#checkCount').textContent=n+'/'+checkItems.length;$('#checkPct').textContent=Math.round(n/checkItems.length*100)+'%';document.querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{let a=getStore('mf-check',[]);a=b.checked?[...a,+b.dataset.check]:a.filter(x=>x!==+b.dataset.check);setStore('mf-check',a);renderChecklist()})}
+$('#checkReset').onclick=()=>{setStore('mf-check',[]);renderChecklist()};
+/* ===== assistente fiscal ===== */
+const A_LBL={compra:'Compra / entrada',venda:'Venda / saída',devolucao:'Devolução',transferencia:'Transferência entre estabelecimentos',remessa:'Remessa ou retorno',servico:'Transporte',importacao:'Importação',exportacao:'Exportação'};
+function aVal(id){return $('#'+id).value}
+function syncAssist(){
+  const t=aVal('a_tipo'),dv=aVal('a_dev');
+  document.querySelectorAll('#a_form [data-show]').forEach(el=>{const ok=el.dataset.show.split(' ').some(k=>k===t||k===t+':'+dv);el.hidden=!ok});
+}
+['a_tipo','a_dev'].forEach(id=>$('#'+id).addEventListener('change',syncAssist));
+function classify(){
+  const t=aVal('a_tipo'),dest=aVal('a_dest'),fin=aVal('a_final'),org=aVal('a_origem'),dev=aVal('a_dev'),rem=aVal('a_rem'),sv=aVal('a_serv'),tom=aVal('a_tom'),st=aVal('a_st'),ct=aVal('a_contrib'),reg=aVal('a_regime');
+  const R={c:[],miss:[],notes:[],why:[]};
+  const P={interna:['1','5'],interestadual:['2','6'],exterior:['3','7']};
+  const add=(code,why)=>{if(!R.c.some(x=>x.code===code))R.c.push({code,why})};
+  let D=dest;
+  if(t==='importacao'){D='exterior';if(dest!=='exterior'&&dest!=='na')R.notes.push('Importação envolve sempre o exterior: o grupo 3.xxx foi usado.')}
+  if(D==='na'){R.miss.push('Onde está a outra parte: no mesmo estado, em outro estado ou no exterior.');return R}
+  const E=P[D][0],S=P[D][1];
+  R.why.push('1º dígito: '+E+' (entrada) ou '+S+' (saída), porque a outra parte está '+({interna:'no mesmo estado',interestadual:'em outro estado',exterior:'no exterior'})[D]+'.');
+  const stSim=st==='subst'||st==='retido';
+  if(t==='compra'||t==='importacao'){
+    if(fin==='na'){R.miss.push('A finalidade da mercadoria (revenda, industrialização, uso e consumo ou ativo).');return R}
+    const m={revenda:['102','403'],industrializacao:['101','401'],uso:['556','407'],ativo:['551','406']}[fin];
+    if(D==='exterior'){add('3.'+({revenda:'102',industrializacao:'101',uso:'556',ativo:'551'})[fin],'Importação para '+({revenda:'revenda',industrializacao:'industrialização',uso:'uso e consumo',ativo:'ativo imobilizado'})[fin]+'.');if(fin==='industrializacao')add('3.127','Somente se a importação estiver amparada por drawback.');R.notes.push('Na importação, avalie II, IPI, PIS/COFINS-Importação, ICMS e os documentos aduaneiros (DI/Duimp).')}
+    else{
+      if(st==='nsei'){add(E+'.'+m[0],'Se a mercadoria não estiver sujeita a ST.');add(E+'.'+m[1],'Se a mercadoria estiver sujeita a ST.');R.miss.push('Se a mercadoria está sujeita a substituição tributária (consulte NCM/CEST e a legislação da UF).')}
+      else add(E+'.'+(stSim?m[1]:m[0]),stSim?'Compra de mercadoria sujeita a ST.':'Compra sem ST.');
+      R.why.push('Família x.'+(fin==='uso'||fin==='ativo'?'55x/40x':'10x/40x')+': a finalidade indicada ('+fin+') define a faixa.');
+      if(fin==='uso'||fin==='ativo'){R.notes.push('Uso e consumo e ativo podem gerar DIFAL na entrada interestadual para contribuinte; crédito do ativo via CIAP, quando cabível.')}
+    }
+  }
+  else if(t==='venda'){
+    if(org==='na'){R.miss.push('Se o produto é de fabricação própria, de terceiros ou bem do ativo.');return R}
+    if(org==='uso'){R.notes.push('Saída de material de uso e consumo não tem CFOP de venda específico na faixa x.10x; avalie x.949 com cautela ou a devolução x.556, conforme o caso.');add(S+'.949','Somente se não houver CFOP específico; evite usar por padrão.');return R}
+    if(org==='ativo'){add(S+'.551','Venda de bem do ativo imobilizado.');R.why.push('Família x.55x: operações com ativo imobilizado.');return R}
+    if(D==='exterior'){add('7.'+(org==='propria'?'101':'102'),'Exportação direta.');R.notes.push('Se a venda for a trading ou comercial exportadora com fim específico de exportação, o código é x.501/x.502 (operação no Brasil).');return R}
+    const p=org==='propria';
+    if(st==='nsei')R.miss.push('Se há substituição tributária e se você é o substituto (retém) ou se o imposto já foi retido antes.');
+    if(D==='interestadual'&&ct==='nao'){add('6.'+(p?'107':'108'),'Venda interestadual a não contribuinte do ICMS.');R.notes.push('Avalie o DIFAL devido à UF de destino (EC 87/2015 e LC 190/2022) e o FCP, se houver.');R.why.push('O destinatário não contribuinte leva às faixas 6.107/6.108, que diferem da venda a contribuinte (6.101/6.102).')}
+    else{
+      if(D==='interestadual'&&ct==='nsei')R.miss.push('Se o destinatário é contribuinte do ICMS (muda o CFOP e o DIFAL).');
+      if(st==='subst')add(S+'.'+(p?'401':'403'),'Você retém o ICMS-ST como substituto.');
+      else if(st==='retido'){if(p)R.notes.push('Produto próprio com ST já retida é situação incomum; confira a operação.');add(S+'.'+(D==='interna'?'405':'404'),D==='interna'?'Revenda interna com ICMS-ST já retido (contribuinte substituído).':'Revenda interestadual de mercadoria cujo ICMS-ST já foi retido.')}
+      else{add(S+'.'+(p?'101':'102'),p?'Venda de produção do estabelecimento.':'Venda de mercadoria adquirida de terceiros.');if(st==='nsei'){add(S+'.'+(p?'401':'403'),'Se você for substituto tributário.');if(!p)add(S+'.'+(D==='interna'?'405':'404'),'Se o ICMS-ST já foi retido antes.')}}
+      if(D==='interestadual'&&ct==='nsei')add('6.'+(p?'107':'108'),'Se o destinatário não for contribuinte.');
+    }
+    R.why.push('Família x.10x a x.12x (vendas) ou x.40x (ST): definida por ST e pela origem do produto.');
+  }
+  else if(t==='devolucao'){
+    if(dev==='na'){R.miss.push('Quem devolve: você ao fornecedor ou o cliente a você.');return R}
+    R.why.push('Família x.20x/x.41x: devoluções. O código espelha a operação original.');
+    R.notes.push('Use finalidade 4 (devolução) na NF-e e referencie a chave da nota original. Os valores de imposto seguem a nota original na proporção devolvida.');
+    if(dev==='compra'){
+      if(fin==='na'){R.miss.push('A finalidade da compra original (revenda, industrialização, uso e consumo ou ativo).');return R}
+      const m={revenda:['202','411'],industrializacao:['201','410'],uso:['556',null],ativo:['553',null]}[fin];
+      if(stSim&&m[1])add(S+'.'+m[1],'Devolução de compra com ST.');else add(S+'.'+m[0],'Devolução de compra para '+fin+'.');
+      if(st==='nsei'&&m[1])add(S+'.'+m[1],'Se a compra original tinha ST.');
+    }else{
+      if(org==='na'||org==='uso'||org==='ativo'){R.miss.push('Se o produto devolvido era de fabricação própria ou de terceiros.');return R}
+      const p=org==='propria';
+      if(stSim)add(E+'.'+(p?'410':'411'),'Devolução de venda com ST.');else add(E+'.'+(p?'201':'202'),'Devolução de venda de '+(p?'produção própria':'mercadoria de terceiros')+'.');
+      if(st==='nsei')add(E+'.'+(p?'410':'411'),'Se a venda original tinha ST.');
+      R.notes.push('Quem emite a nota de devolução é, em regra, o cliente (se for contribuinte). Se ele não emitir, você emite nota de entrada conforme a regra da UF.');
+    }
+  }
+  else if(t==='transferencia'){
+    if(D==='exterior'){R.notes.push('Transferência pressupõe estabelecimentos do mesmo titular no país. Operações com o exterior exigem análise específica.');return R}
+    if(org==='na'){R.miss.push('O que está sendo transferido: produção própria, mercadoria de terceiros, ativo ou uso e consumo.');return R}
+    add(S+'.'+({propria:'151',terceiros:'152',ativo:'552',uso:'557'})[org],'Saída em transferência.');
+    R.notes.push('Na entrada, a filial usa '+E+'.151 (industrialização), '+E+'.152 (comercialização), '+E+'.552 (ativo) ou '+E+'.557 (uso e consumo), conforme o destino que dará ao item.');
+    R.notes.push('Após a ADC 49 do STF e a LC 204/2023, a transferência entre estabelecimentos do mesmo titular não é fato gerador do ICMS. Confira a regra de transferência de créditos da UF.');
+    R.why.push('Família x.15x (transferências) ou x.55x (ativo e uso e consumo).');
+  }
+  else if(t==='remessa'){
+    if(rem==='na'){R.miss.push('O tipo de remessa ou retorno.');return R}
+    if(D==='exterior'){R.notes.push('Remessas para o exterior exigem análise aduaneira e fiscal específica (grupo 7.xxx).');}
+    const m={conserto:['915','O retorno será lançado como '+E+'.916.'],ret_conserto:['916','Fecha a entrada '+E+'.915.'],demo:['912','O retorno será lançado como '+E+'.913.'],ret_demo:['913','Fecha a entrada de demonstração.'],consig:['917','O consignatário devolve com x.918 ou informa a venda com x.919.'],ret_consig:['918','Devolução do que não foi vendido.'],bonif:['910','Bonificação, doação ou brinde.'],amostra:['911','Amostra grátis.'],comodato:['908','O retorno será x.909.'],indust:['901','O retorno virá com x.902 (aplicado) ou x.903 (não aplicado), mais a cobrança x.124.'],armazem:['905','O retorno será x.906.'],feira:['914','Exposição ou feira.']}[rem];
+    add((D==='exterior'?'7':S)+'.'+m[0],m[1]);
+    R.why.push('Família x.90x a x.94x: outras saídas (remessas e retornos).');
+    if(['conserto','demo','consig','comodato','indust','armazem','feira'].includes(rem))R.notes.push('Controle o prazo de retorno: suspensões costumam ter prazo definido na legislação da UF.');
+    if(rem==='bonif')R.notes.push('Bonificação, doação e brinde costumam ser tributados; confira a regra da UF e do IPI.');
+  }
+  else if(t==='servico'){
+    if(sv==='na'){R.miss.push('Se você presta ou contrata o serviço de transporte.');return R}
+    if(D==='exterior'){R.notes.push(sv==='presto'?'Prestação ao exterior: CFOP 7.358 (não cadastrado em detalhes neste guia).':'Aquisição de transporte do exterior: confira a faixa 3.35x na tabela oficial.');return R}
+    if(tom==='na'){R.miss.push('Quem é o tomador do frete.');return R}
+    const pre=sv==='presto'?S:E;
+    const m={industrial:['352'],comercial:['353'],nao:sv==='presto'?['357']:[],outro:['351','354','355','356','360']}[tom];
+    if(!m.length)R.notes.push('Não contribuinte que contrata frete não escritura a entrada com CFOP.');
+    m.forEach(s=>add(pre+'.'+s,({351:'Tomador transportador (mesma natureza).',354:'Tomador de comunicação.',355:'Tomador de energia elétrica.',356:'Tomador produtor rural.',360:'Tomador substituto tributário do ICMS do frete.',352:'Tomador industrial.',353:'Tomador comercial.',357:'Tomador não contribuinte.'})[s]));
+    R.why.push('Família x.35x/x.36x: serviços de transporte. Para o frete, interno ou interestadual se refere ao início e ao fim da prestação.');
+    R.notes.push('O documento é o CT-e (modelo 57), emitido pelo transportador.');
+  }
+  else if(t==='exportacao'){
+    if(org==='na'){R.miss.push('Se é produção própria ou mercadoria de terceiros.');return R}
+    if(D==='exterior'){add('7.'+(org==='propria'?'101':'102'),'Exportação direta.');add('7.501','Somente se a mercadoria foi recebida com fim específico de exportação (trading).');}
+    else{add(S+'.'+(org==='propria'?'501':'502'),'Venda a trading ou comercial exportadora com fim específico de exportação.');R.notes.push('Exportação indireta: confira os requisitos para a não incidência e a comprovação da exportação.')}
+  }
+  if(reg==='simples')R.notes.push('Simples Nacional: a situação tributária do ICMS é informada por CSOSN, não por CST.');
+  else if(reg==='mei')R.notes.push('MEI: confira as regras de emissão da NF-e e o CSOSN aplicável.');
+  else if(reg==='normal')R.notes.push('Regime normal: informe CST do ICMS (com o dígito de origem), CST do IPI, PIS e COFINS e, a partir da Reforma, o grupo IBS/CBS.');
+  else R.miss.push('O regime tributário do emitente (define CST ou CSOSN; não muda o CFOP).');
+  return R;
+}
+function renderAssist(){
+  const R=classify(),t=aVal('a_tipo');let h='<h3>'+esc(A_LBL[t])+'</h3>';
+  if(!R.c.length&&R.miss.length){h+='<p><b>Antes de sugerir um CFOP, preciso saber:</b></p><ul>'+R.miss.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';}
+  else{
+    if(R.c.length){h+='<p><b>CFOPs candidatos</b> ('+R.c.length+')</p>'+R.c.map(x=>{const k=byCode[x.code],c=GCOL[x.code[0]]||'#94A3B8';return '<div class="cand" style="--c:'+c+'"><code>'+esc(x.code)+'</code><div><b>'+(k?esc(k.desc):'Código não cadastrado neste guia — confira a descrição na tabela oficial')+'</b><p>'+esc(x.why)+'</p></div>'+(k?'<button class="mini-btn" data-aopen="'+esc(x.code)+'">Detalhes</button>':'')+'</div>'}).join('');
+      if(R.c.length>1)h+='<p class="note">Os candidatos diferem nas condições indicadas em cada um. Escolha o que corresponde à operação real ou use o comparador.</p>';}
+    if(R.notes.length)h+='<p><b>Cuidados e informações complementares</b></p><ul>'+R.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+    if(R.miss.length)h+='<p><b>Dados que ainda precisam ser confirmados</b></p><ul>'+R.miss.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+    h+='<details class="why"><summary>Entenda a classificação</summary><ul>'+R.why.map(x=>'<li>'+esc(x)+'</li>').join('')+'<li>As descrições vêm da base do explorador de CFOP. Códigos fora da base não têm descrição exibida.</li></ul></details>';
+  }
+  h+='<div class="status-note" style="margin-top:12px">Sugestão orientativa, não é determinação fiscal. Não define CST, CSOSN nem alíquotas. Confirme na tabela oficial, no documento da operação e com o responsável fiscal.</div>';
+  $('#a_result').innerHTML=h;
+  document.querySelectorAll('[data-aopen]').forEach(b=>b.onclick=()=>openCfop(b.dataset.aopen));
+}
+$('#a_go').onclick=renderAssist;
+$('#a_reset').onclick=()=>{document.querySelectorAll('#a_form select').forEach(s=>s.selectedIndex=0);syncAssist();$('#a_result').innerHTML='<p class="ginfo">Os CFOPs candidatos e as conferências aparecerão aqui.</p>';$('#a_tipo').focus()};
+syncAssist();
+/* ===== comparador ===== */
+function normalizeCode(v){let d=String(v||'').replace(/[^0-9]/g,'');return d.length===4?d[0]+'.'+d.slice(1):String(v||'').trim()}
+function compare(){
+  const ca=normalizeCode($('#cmp1').value),cb=normalizeCode($('#cmp2').value),a=byCode[ca],b=byCode[cb];
+  if(!a||!b){$('#cmpOut').innerHTML='<p class="status-note">'+[[ca,a],[cb,b]].filter(x=>!x[1]).map(x=>esc(x[0]||'(vazio)')).join(' e ')+' não consta(m) entre os códigos cadastrados neste guia. Confira a tabela oficial.</p>';return}
+  const d1=D1[a.code[0]],d2=D1[b.code[0]];
+  const diff=[];if(d1[0]!==d2[0])diff.push('sentido ('+d1[0]+' × '+d2[0]+')');if(d1[1]!==d2[1])diff.push('origem/destino ('+d1[1]+' × '+d2[1]+')');if(fam(a.code)!==fam(b.code))diff.push('família da operação');if(a.code.slice(2)===b.code.slice(2)&&a.code!==b.code)diff.push('mesma operação, só muda a localização da outra parte');
+  const row=(l,x,y)=>'<tr><td>'+l+'</td><td>'+x+'</td><td>'+y+'</td></tr>';
+  $('#cmpOut').innerHTML='<div class="result-panel"><h3>'+a.code+' × '+b.code+'</h3><div class="tw"><table class="cmp-t"><thead><tr><th>Item</th><th>'+a.code+'</th><th>'+b.code+'</th></tr></thead><tbody>'
+   +row('Descrição oficial',esc(a.desc),esc(b.desc))+row('Sentido',d1[0],d2[0])+row('Origem/destino',d1[1],d2[1])+row('Família',esc(famLabel(a.code)),esc(famLabel(b.code)))
+   +row('Quando usar',esc(a.use),esc(b.use))+row('Exemplo',esc(a.ex),esc(b.ex))+row('Orientação (didática)',esc(a.tax),esc(b.tax))+row('Correspondente',a.pair||'—',b.pair||'—')
+   +'</tbody></table></div><p><b>Principais diferenças:</b> '+(diff.length?esc(diff.join('; ')):'descrições diferentes dentro do mesmo sentido e destino')+'.</p><div class="action-row"><button class="mini-btn" id="cmpSwap">⇄ Inverter</button><button class="mini-btn" data-copen="'+a.code+'">Abrir '+a.code+'</button><button class="mini-btn" data-copen="'+b.code+'">Abrir '+b.code+'</button></div><p class="status-note">Comparação descritiva. O código correto depende da operação real e da tabela vigente.</p></div>';
+  $('#cmpSwap').onclick=()=>{const t=$('#cmp1').value;$('#cmp1').value=$('#cmp2').value;$('#cmp2').value=t;compare()};
+  document.querySelectorAll('[data-copen]').forEach(x=>x.onclick=()=>openCfop(x.dataset.copen));
+}
+$('#cmpGo').onclick=compare;
+['cmp1','cmp2'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter')compare()}));
+renderPersonal();renderChecklist();syncNote();
+
+</script><script src="../assets/config.js"></script>
+<script src="../assets/auth.js" defer></script>
+</body></html>
