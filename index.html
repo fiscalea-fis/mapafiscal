@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa Fiscal | Consulta e treinamento fiscal interativo</title>
+<meta name="description" content="Ferramenta gratuita para consultar CFOP, entender a nota fiscal e acompanhar a Reforma Tributária, com explicações didáticas e fontes oficiais.">
+<meta property="og:title" content="Mapa Fiscal — o universo fiscal em um clique">
+<meta property="og:description" content="CFOP, assistente de classificação, simulador e linha do tempo da Reforma Tributária. Gratuito, direto no navegador.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav" aria-label="Principal"><div class="wrap">
+  <a class="logo" href="#topo"><b>§</b>Mapa Fiscal</a>
+  <div class="links"><a href="#rota">Rota</a><a href="#planos">Gratuito × Pro</a><a href="#confianca">Confiança</a><a href="#faq">Dúvidas</a><a href="ferramenta/">Abrir a ferramenta</a></div>
+  <button class="tgl" id="theme" aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></nav>
+
+<main id="conteudo">
+<header class="wrap hero" id="topo">
+  <div>
+    <span class="pill"><i></i>Gratuito agora · Pro em construção</span>
+    <h1>Entenda o <span class="grad">universo fiscal</span> sem decorar tabela</h1>
+    <p class="lead">Um mapa interativo para consultar CFOP, entender o caminho de uma nota fiscal, simular valores e acompanhar a Reforma Tributária. Feito para quem está aprendendo e para quem vive a rotina de faturamento, fiscal e contabilidade.</p>
+    <div class="cta"><a class="btn main" href="ferramenta/">Abrir a ferramenta gratuita</a><a class="btn" href="#planos" data-pro>Ver o plano Pro</a></div>
+  </div>
+  <div class="panel demo" aria-labelledby="dl">
+    <label id="dl" for="dc">Experimente: digite um CFOP de 4 dígitos</label>
+    <input id="dc" inputmode="numeric" maxlength="5" value="6108" aria-describedby="dn" autocomplete="off">
+    <div class="digits" id="dg" aria-live="polite"></div>
+    <p class="note" id="dn">O 1º dígito diz o sentido e a origem/destino. A <b>faixa</b> dos dois dígitos seguintes diz a família da operação, conforme a tabela oficial. Ler um dígito isolado engana: 5.25x é venda de energia, não devolução.</p>
+  </div>
+</header>
+
+<section class="blk wrap rev" aria-labelledby="h-chave">
+  <span class="eyebrow">Por dentro da nota</span>
+  <h2 class="t" id="h-chave">Toda NF-e carrega uma chave de 44 posições</h2>
+  <p class="sub">Passe o mouse (ou toque) em cada trecho para ver o que ele significa. É o tipo de explicação que o Mapa Fiscal faz em todos os temas.</p>
+  <div class="key" id="key" role="group" aria-label="Chave de acesso de exemplo, fictícia"></div>
+  <p class="note" style="font-size:13px;color:var(--muted);margin-top:10px" id="keyinfo" aria-live="polite">Chave fictícia, apenas ilustrativa.</p>
+</section>
+
+<section class="blk wrap rev" id="rota">
+  <span class="eyebrow">Rota de aprendizado</span>
+  <h2 class="t">Do básico à Reforma Tributária, uma parada de cada vez</h2>
+  <p class="sub">Transparência total: o que já existe está marcado como disponível. O que ainda está sendo feito aparece como tal.</p>
+  <div class="route">
+    <div class="stop c-ok" style="--c:var(--ok)"><h3>Mapa mental com 12 temas <span class="chip c-ok">Disponível</span></h3><p>CFOP, natureza da operação, NF-e, CST e CSOSN, ICMS, IPI, CT-e, CC-e, eventos e Reforma Tributária, cada um com resumo, detalhes, exemplo e erros comuns.</p></div>
+    <div class="stop c-ok" style="--c:var(--ok)"><h3>Catálogo de CFOP com decodificador <span class="chip c-ok">Disponível</span></h3><p>214 códigos de uso frequente com descrição oficial, correspondentes de entrada e saída e busca que aceita código com ou sem ponto e palavras sem acento.</p></div>
+    <div class="stop c-ok" style="--c:var(--ok)"><h3>Assistente, comparador e simulador <span class="chip c-ok">Disponível</span></h3><p>O assistente pergunta conforme a operação e sugere CFOPs candidatos, sem inventar CST ou alíquota. O simulador mostra a memória de cálculo.</p></div>
+    <div class="stop c-ok" style="--c:var(--ok)"><h3>Linha do tempo da Reforma Tributária <span class="chip c-ok">Disponível</span></h3><p>Com data de referência e separação entre o que está vigente, em teste, em transição e pendente.</p></div>
+    <div class="stop c-wip" style="--c:var(--warn)"><h3>Central de consulta, NCM, CST e CSOSN ampliados <span class="chip c-wip">Em construção</span></h3><p>Uma barra de busca única para todos os temas e páginas dedicadas a CST, CSOSN e NCM.</p></div>
+    <div class="stop c-plan" style="--c:var(--a2)"><h3>Treinamento com casos práticos <span class="chip c-plan">Plano Pro</span></h3><p>Situações reais de rotina, com explicação do raciocínio e não só “certo ou errado”.</p></div>
+    <div class="stop c-plan" style="--c:var(--a2)"><h3>Operações na prática e checklists <span class="chip c-plan">Plano Pro</span></h3><p>Passo a passo de compra, venda, devolução, remessa, transferência e mais, com checklists de rotina.</p></div>
+    <div class="stop c-plan" style="--c:var(--a3)"><h3>Atualizações fiscais periódicas <span class="chip c-plan">Plano Pro</span></h3><p>Resumos das mudanças relevantes, com fonte e data, principalmente da Reforma Tributária.</p></div>
+  </div>
+</section>
+
+<section class="blk wrap rev" id="planos">
+  <span class="eyebrow">Gratuito × Pro</span>
+  <h2 class="t">Comece de graça. Evolua se fizer sentido.</h2>
+  <p class="sub">O conteúdo de consulta fica aberto. O Pro é para quem quer treinar e acompanhar as mudanças. Preço e condições serão divulgados no lançamento.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Recurso</th><th>Gratuito</th><th>Pro (em construção)</th></tr></thead>
+    <tbody>
+      <tr><td>Mapa mental dos 12 temas</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Catálogo de CFOP e decodificador</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Assistente de classificação e comparador</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Simulador com memória de cálculo</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Linha do tempo da Reforma Tributária</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Treinamento com casos práticos e histórico de desempenho</td><td class="n">—</td><td class="y">✓</td></tr>
+      <tr><td>Operações na prática e checklists</td><td class="n">—</td><td class="y">✓</td></tr>
+      <tr><td>Atualizações fiscais periódicas com fonte e data</td><td class="n">—</td><td class="y">✓</td></tr>
+    </tbody></table></div>
+  <div class="cta"><a class="btn main" href="ferramenta/">Usar o gratuito</a><a class="btn" id="proBtn" data-pro href="#planos" aria-disabled="true">Pro: em breve</a></div>
+</section>
+
+<section class="blk wrap rev" aria-labelledby="h-quem">
+  <span class="eyebrow">Para quem é</span>
+  <h2 class="t" id="h-quem">Três perfis, um mesmo mapa</h2>
+  <div class="g3">
+    <article class="card" style="--c:#4F8BFF"><div class="num">1</div><h3>Quem está começando</h3><p>Estudantes e quem entrou em faturamento ou fiscal. Explicações em linguagem simples, com exemplos do dia a dia.</p></article>
+    <article class="card" style="--c:#2DD4BF"><div class="num">2</div><h3>Quem vive a rotina</h3><p>Analistas e assistentes que precisam conferir um CFOP, comparar dois códigos ou lembrar o que checar antes de emitir.</p></article>
+    <article class="card" style="--c:#FFC53D"><div class="num">3</div><h3>Quem lidera ou treina</h3><p>Coordenadores que querem um material de apoio para a equipe e para a transição da Reforma Tributária.</p></article>
+  </div>
+</section>
+
+<section class="blk wrap rev" id="confianca">
+  <span class="eyebrow">Confiança</span>
+  <h2 class="t">Informação fiscal exige honestidade</h2>
+  <p class="sub">Alíquotas e regras mudam, e cada UF tem as suas. Por isso o Mapa Fiscal segue regras que você pode conferir.</p>
+  <div class="g3">
+    <article class="card"><h3>Fonte e data em tudo</h3><p>Conteúdo com data de referência (atual: novembro de 2026) e indicação da norma de origem.</p></article>
+    <article class="card"><h3>Sem inventar</h3><p>Código que não está na base não ganha descrição. O assistente não define CST, CSOSN nem alíquota.</p></article>
+    <article class="card"><h3>Didático é didático</h3><p>Exemplos e orientações tributárias são ilustrativos e dizem quando dependem da UF ou do regime.</p></article>
+    <article class="card"><h3>Sem atualização “mágica”</h3><p>A atualização é feita por revisão periódica de quem mantém o projeto, não de forma automática. A data de referência mostra a última revisão.</p></article>
+  </div>
+  <p class="notice" style="margin-top:16px">O Mapa Fiscal é material educacional. Não substitui a legislação, a consulta a profissional habilitado nem a validação do cadastro fiscal da sua empresa.</p>
+</section>
+
+<section class="blk wrap rev" id="faq">
+  <span class="eyebrow">Dúvidas</span>
+  <h2 class="t">Perguntas frequentes</h2>
+  <details><summary>A ferramenta gratuita tem limite de uso?</summary><p>Não. Ela roda no seu navegador e não exige login. O que você digita na ferramenta não é enviado a servidor. A conta (opcional) serve para o plano Pro, quando existir.</p></details>
+  <details><summary>Posso usar como fonte oficial na empresa?</summary><p>Não como fonte única. As descrições de CFOP seguem a tabela oficial, mas a tributação depende de UF, produto e regime. Confirme sempre na legislação.</p></details>
+  <details><summary>A lista de CFOP está completa?</summary><p>Não. É uma seleção de códigos de uso frequente, e o site diz isso claramente. Para os demais, consulte a tabela oficial.</p></details>
+  <details><summary>Quando sai o plano Pro e quanto vai custar?</summary><p>Ainda está em construção. Preço, formato e prazo de garantia serão informados na página de compra antes de qualquer cobrança.</p></details>
+  <details><summary>Meus favoritos e histórico ficam salvos onde?</summary><p>Apenas no seu navegador (armazenamento local), mesmo com login. Não registre dados de clientes nem de documentos fiscais.</p></details>
+  <details><summary>Encontrei um erro. Como aviso?</summary><p>Use o contato da página de privacidade. Correções fiscais são prioridade.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fl"><a href="ferramenta/">Ferramenta</a><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a></div>
+  <p style="margin:0 0 8px;color:var(--fg)"><b>&copy; 2026 Luiz Guilherme Ramos Lemos.</b> Todos os direitos reservados.</p>
+  <p style="margin:0">Material educacional. Não constitui consultoria fiscal, contábil ou jurídica. Conteúdo revisado com data de referência de novembro de 2026; confirme em fontes oficiais.</p>
+</div></footer>
+
+<script>
+/* ===== CONFIGURAÇÃO — edite só aqui ===== */
+const CONFIG={
+  HOTMART_URL:""   /* cole o link da página de vendas quando existir. Vazio = botão "em breve" */
+};
+/* ========================================= */
+(function(){
+  const $=s=>document.querySelector(s);
+  $('#theme').onclick=()=>{const n=(document.documentElement.dataset.theme||'dark')==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('mf-theme',n)}catch(e){}};
+  const pb=$('#proBtn');
+  if(CONFIG.HOTMART_URL){pb.href=CONFIG.HOTMART_URL;pb.target='_blank';pb.rel='noopener';pb.removeAttribute('aria-disabled');pb.textContent='Conhecer o plano Pro ↗';pb.classList.add('main')}
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rev').forEach(e=>io.observe(e))}else document.querySelectorAll('.rev').forEach(e=>e.classList.add('in'));
+
+  /* demo do decodificador: só sentido + família oficial, sem descrições inventadas */
+  const D1={1:['Entrada','dentro do estado'],2:['Entrada','de outro estado'],3:['Entrada','do exterior'],5:['Saída','dentro do estado'],6:['Saída','para outro estado'],7:['Saída','para o exterior']};
+  const FE={'10':'Compras','11':'Compras','12':'Compras','15':'Transferências','20':'Devoluções','21':'Devoluções','25':'Energia elétrica','30':'Comunicação','35':'Transporte','36':'Transporte','40':'Substituição tributária','41':'Substituição tributária','45':'Sistemas de integração','50':'Fim específico de exportação','55':'Ativo imobilizado e uso ou consumo','60':'Créditos e ressarcimentos de ICMS','65':'Combustíveis e lubrificantes','66':'Combustíveis e lubrificantes','90':'Outras operações','91':'Outras operações','92':'Outras operações','93':'Outras operações','94':'Outras operações'};
+  const FS=Object.assign({},FE,{'10':'Vendas','11':'Vendas','12':'Vendas'});
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  function dec(){
+    const v=$('#dc').value.replace(/\D/g,'').slice(0,4),o=$('#dg');
+    const box=(b,t,c)=>'<div class="dg" style="--c:'+c+'"><b>'+esc(b)+'</b><small>'+esc(t)+'</small></div>';
+    if(v.length<4){o.innerHTML=box('…','Digite 4 dígitos, por exemplo 5102, 6108 ou 1202.','#94A3B8');return}
+    const d=D1[+v[0]];
+    if(!d){o.innerHTML=box(v[0],'Primeiro dígito inválido: use 1, 2, 3, 5, 6 ou 7.','#F43F5E');return}
+    const f=(+v[0]<5?FE:FS)[v.slice(1,3)];
+    o.innerHTML=box(v[0],d[0]+', '+d[1],'#4F8BFF')+box(v.slice(1,3)+'x',f||'Faixa não identificada: consulte a tabela oficial','#FFC53D')+box(v[0]+'.'+v.slice(1),'Código formatado. Veja a descrição oficial na ferramenta (se estiver no catálogo) ou na tabela oficial.','#2DD4BF');
+  }
+  $('#dc').oninput=dec;dec();
+
+  /* chave de acesso ilustrativa (fictícia) */
+  const parts=[['35','UF do emitente (35 = SP)','#4F8BFF'],['2612','Ano e mês de emissão (AAMM)','#2DD4BF'],['12345678000195','CNPJ do emitente (fictício; pode ser alfanumérico)','#A58BFF'],['55','Modelo do documento (55 = NF-e)','#FFC53D'],['001','Série','#F43F5E'],['000001234','Número da nota','#4ADE80'],['1','Forma de emissão','#F472B6'],['87654321','Código numérico','#38BDF8'],['0','Dígito verificador','#FF8A3D']];
+  const k=$('#key');k.innerHTML=parts.map((p,i)=>'<span tabindex="0" data-i="'+i+'" style="color:'+p[2]+'">'+p[0]+'</span>').join('');
+  const info=$('#keyinfo'),show=i=>{info.textContent=parts[i][0]+': '+parts[i][1]+'.'};
+  k.querySelectorAll('span').forEach(s=>{const i=+s.dataset.i;['mouseenter','focus','click'].forEach(e=>s.addEventListener(e,()=>show(i)))});
+})();
+</script>
+<script src="assets/config.js"></script>
+<script src="assets/auth.js" defer></script>
+</body>
+</html>
