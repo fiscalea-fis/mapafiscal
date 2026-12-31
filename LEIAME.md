@@ -1,4 +1,4 @@
-# Mapa Fiscal — pacote do site
+# Fiscalea — pacote do site
 
 Site 100% estático (HTML, CSS e JavaScript). Sem servidor, sem banco de dados, sem build.
 
@@ -7,30 +7,30 @@ Site 100% estático (HTML, CSS e JavaScript). Sem servidor, sem banco de dados, 
 | Arquivo | O que é |
 |---|---|
 | `index.html` | Página de apresentação e vendas (gratuito × Pro) |
-| `ferramenta/index.html` | O Mapa Fiscal v1 (a ferramenta gratuita) |
+| `ferramenta/index.html` | A ferramenta gratuita (Fiscalea) |
 | `termos.html`, `privacidade.html` | Modelos de documentos legais. **Revisar com advogado** |
 | `404.html` | Página de erro |
 | `assets/auth.js`, `assets/config.js` | Botão e janela de login (Supabase) |
 | `supabase/setup.sql` | Tabela de perfis e regras de segurança do banco |
 | `_headers` | Cabeçalhos de segurança (Cloudflare Pages e Netlify) |
 | `assets/site.css` | Estilo compartilhado da página de vendas |
+| `assets/logo.svg`, `favicon*`, `apple-touch-icon.png`, `og-image.png` | Logo, ícone da aba e imagem de compartilhamento |
 
 ## Antes de publicar (checklist)
 
-1. **Termos e privacidade:** preencher os campos amarelos `[ASSIM]` (e-mail de contato do projeto, cidade/UF, plataforma, região do Supabase). Não há campo de CPF/CNPJ. Revisar com um advogado.
+1. **Termos e privacidade:** já preenchidos com nome, e-mail de contato, Hotmart, GitHub Pages e a região do Supabase. Revise com um advogado antes de vender.
 2. **Cookies/métricas:** se ativar qualquer ferramenta de análise, atualizar a seção 5 da privacidade.
 3. **Pro:** o botão "Pro: em breve" muda sozinho quando você colar o link do Hotmart em `CONFIG.HOTMART_URL`, no final do `index.html`.
 4. **Conferir na ferramenta** (ver relatório de entrega): nomes das finalidades 5 e 6 da NF-e, números dos atos conjuntos da Reforma e o link do MDF-e.
 5. Ativar o login (seção abaixo).
 
-## Publicar grátis no Cloudflare Pages
+## Publicar no GitHub Pages
 
-1. Crie conta em cloudflare.com e abra **Workers & Pages > Create > Pages > Upload assets**.
-2. Dê um nome ao projeto e envie a **pasta `site`** inteira (ou o zip descompactado).
-3. Clique em Deploy. Você recebe um endereço `nome.pages.dev` com HTTPS.
-4. Domínio próprio: compre um `.com.br` (registro.br) e adicione em **Custom domains**.
+1. No repositório: **Settings > Pages**.
+2. Em *Source*, **Deploy from a branch**; *Branch* `main`, pasta `/ (root)`; **Save**.
+3. O endereço sai em `https://fiscalea-fis.github.io/mapafiscal/`. Se mudar de endereço, atualize o `og:image` do `index.html` e as URLs do Supabase.
 
-Alternativa: Netlify (arraste a pasta em app.netlify.com/drop). **Evite o GitHub Pages para site comercial**, pois os termos dele restringem esse uso.
+Atenção: os termos do GitHub Pages restringem sites cujo foco principal seja vender. Se o foco virar a venda direta, migre a hospedagem.
 
 ## Para atualizar o conteúdo
 

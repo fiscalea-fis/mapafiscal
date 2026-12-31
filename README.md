@@ -1,10 +1,10 @@
-# Mapa Fiscal
+# Fiscalea
 
 Guia interativo de consulta e aprendizado fiscal (CFOP, NF-e, simulador, Reforma Tributária).
 Site estático: HTML, CSS e JavaScript, sem build.
 
 - `index.html`: página de apresentação
-- `ferramenta/`: o Mapa Fiscal
+- `ferramenta/`: a Fiscalea
 - `termos.html`, `privacidade.html`: modelos legais (revisar antes de publicar)
 - `assets/config.js`: URL e chave **pública** do Supabase (nunca coloque chave secreta)
 - `supabase/setup.sql`: banco de perfis (já aplicado no projeto)

@@ -1,4 +1,4 @@
-/* Login do Mapa Fiscal — Supabase Auth.
+/* Login da Fiscalea — Supabase Auth.
    - Senhas NUNCA passam por código ou banco seus: o Supabase guarda o hash.
    - Sem configuração (assets/config.js vazio), o botão avisa que o login ainda não está ativo. */
 (function () {

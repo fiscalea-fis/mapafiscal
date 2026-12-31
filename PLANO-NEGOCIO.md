@@ -1,4 +1,4 @@
-# Mapa Fiscal — plano gratuito × pago
+# Fiscalea — plano gratuito × pago
 
 ## Ideia central
 Dar a consulta de graça para atrair e criar confiança. Vender o que gera hábito e economiza tempo: treinamento, rotinas e atualização.

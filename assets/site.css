@@ -23,6 +23,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none
 .nav .wrap{display:flex;align-items:center;gap:14px;height:60px}
 .logo{font:700 18px var(--f-head);display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
 .logo b{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--a1),var(--a2) 55%,var(--a3));display:grid;place-items:center;color:#fff;font-size:15px}
+.logo img{display:block;flex:none;border-radius:9px}
 .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
 .links a{padding:7px 13px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--muted);white-space:nowrap}
 .links a:hover{background:var(--card2);color:var(--fg)}
