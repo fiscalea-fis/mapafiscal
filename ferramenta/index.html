@@ -262,8 +262,16 @@ details.why summary{cursor:pointer;font-weight:600}
 @media(max-width:620px){.form-grid{grid-template-columns:1fr}.module-card{padding:14px}}
 
 
+.seg{display:inline-flex;gap:2px;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.seg button{width:34px;height:32px;border-radius:10px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--fg);box-shadow:0 0 0 1px var(--line)}
+.seg svg{width:17px;height:17px}
+.avatar{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2) 55%,var(--a3));color:#fff;font:700 10.5px var(--f-body);letter-spacing:.02em}
+.avatar[hidden]{display:none}
 /* ===== menu lateral (desktop) ===== */
 .side-foot,.side-app,#mf-slot{display:contents}.side-hi,.side-app small{display:none}
+@media (max-width:899px){.seg button{width:28px;height:28px}.seg{padding:3px;border-radius:12px}}
 @media (min-width:900px){
  body{padding-left:248px}
  html{scroll-padding-top:24px}
@@ -274,10 +282,10 @@ details.why summary{cursor:pointer;font-weight:600}
  .nav .links a{padding:10px 14px;border-radius:12px;font-size:15px}
  .side-foot{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
  #mf-slot{display:block}
- #mf-login{width:100%;padding:11px 16px}
+ #mf-login{width:100%;padding:7px 14px;font-size:13px}
  #mf-login .mf-hi{display:none!important}#mf-login .mf-short{display:inline!important}
- .side-hi{display:block;font:700 17px var(--f-head);padding:0 4px}
- .side-app{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+ .side-hi{display:flex;align-items:center;gap:9px;font:600 13px var(--f-head);padding:0 4px;color:var(--fg)}
+ .side-app{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 4px}
  .side-app small{display:block;font:600 11px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 }
 </style>
@@ -286,8 +294,11 @@ details.why summary{cursor:pointer;font-weight:600}
 <nav class="nav" aria-label="Principal"><div class="wrap">
   <a class="logo" href="#topo"><img src="../assets/logo.svg" alt="" width="30" height="30">Fiscalea</a>
   <div class="links"><a href="../">&larr; Início</a><a href="#mapa">Mapa</a><a href="#cfop">CFOP</a><a href="#fluxo">Fluxo da NF-e</a><a href="#simulador">Simulador</a><a href="#glossario">Glossário</a><a href="#assistente">Assistente</a><a href="#ferramentas">Ferramentas</a><a href="#reforma">Reforma</a><a href="#favoritos">Favoritos</a><a href="#quiz">Quiz</a></div>
-  <div class="side-foot"><div id="mf-slot"></div><div class="side-hi" id="sideHi" aria-live="polite"></div><div class="side-app"><small>Aparência</small>
-  <button class="tgl" id="theme" aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
+  <div class="side-foot"><div id="mf-slot"></div><div class="side-hi" aria-live="polite"><span class="avatar" id="sideAv" hidden></span><span id="sideHi"></span></div><div class="side-app"><small>Aparência</small>
+  <div class="seg" id="theme" role="group" aria-label="Aparência">
+   <button type="button" data-mode="system" aria-label="Usar o tema do sistema" title="Sistema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+   <button type="button" data-mode="dark" aria-label="Tema escuro" title="Escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+   <button type="button" data-mode="light" aria-label="Tema claro" title="Claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div></div>
 </div></nav>
 <header class="hero wrap" id="topo">
   <span class="pill"><i></i>Guia visual e interativo de rotinas fiscais</span>
@@ -770,13 +781,17 @@ const famLabel=code=>fam(code)||'Faixa não identificada nesta referência — c
 /* ===== tema, reveal, stats ===== */
 (function(){
   try{const t=localStorage.getItem('mf-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
-  function paintHi(){const h=new Date().getHours(),g=h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite',n=((window.MF_USER&&window.MF_USER.nome)||'').trim().split(/\s+/)[0]||'',el=document.getElementById('sideHi');if(el)el.textContent=g+(n?', '+n.charAt(0).toLocaleUpperCase('pt-BR')+n.slice(1):'')}
+  function paintHi(){const h=new Date().getHours(),g=h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite',n=((window.MF_USER&&window.MF_USER.nome)||'').trim().split(/\s+/)[0]||'',el=document.getElementById('sideHi');if(el)el.textContent=g+(n?', '+n.charAt(0).toLocaleUpperCase('pt-BR')+n.slice(1):'');
+    const av=document.getElementById('sideAv'),w=((window.MF_USER&&window.MF_USER.nome)||'').trim().split(/\s+/).filter(Boolean);
+    if(av){if(w.length){av.textContent=(w[0][0]+(w.length>1?w[w.length-1][0]:'')).toLocaleUpperCase('pt-BR');av.hidden=false}else if(window.MF_USER&&window.MF_USER.email){av.textContent=window.MF_USER.email[0].toLocaleUpperCase('pt-BR');av.hidden=false}else av.hidden=true}}
   window.paintHi=paintHi;paintHi();setInterval(paintHi,60000);document.addEventListener('mf-auth',paintHi);
-  $('#theme').onclick=()=>{
-    const cur=document.documentElement.dataset.theme||'dark';
-    const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;
-    try{localStorage.setItem('mf-theme',n)}catch(e){}cloudPush('mf-theme',n);
-  };
+  const mq=matchMedia('(prefers-color-scheme: light)');
+  function themeMode(){let t;try{t=localStorage.getItem('mf-theme')}catch(e){}return t==='dark'||t==='light'?t:'system'}
+  function applyTheme(m){const r=m==='system'?(mq.matches?'light':'dark'):m;document.documentElement.dataset.theme=r;document.querySelectorAll('#theme [data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)))}
+  window.applyTheme=applyTheme;window.themeMode=themeMode;
+  applyTheme(themeMode());
+  (mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(()=>{if(themeMode()==='system')applyTheme('system')});
+  document.querySelectorAll('#theme [data-mode]').forEach(b=>b.onclick=()=>{const m=b.dataset.mode;try{localStorage.setItem('mf-theme',m)}catch(e){}applyTheme(m);cloudPush('mf-theme',m)});
   const els=document.querySelectorAll('.rev');
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
@@ -997,7 +1012,7 @@ function mergeKey(k,loc,cl){
 function simState(){const o={};['s_v','s_f','s_s','s_o','s_d','s_i','s_c'].forEach(id=>{o[id]=$('#'+id).value});o.s_b=$('#s_b').checked;return o}
 function applySim(o){if(!o||typeof o!=='object')return;['s_v','s_f','s_s','s_o','s_d','s_i','s_c'].forEach(id=>{if(o[id]!==undefined&&o[id]!==null&&isFinite(parseFloat(o[id])))$('#'+id).value=String(o[id])});if(typeof o.s_b==='boolean')$('#s_b').checked=o.s_b;sim()}
 function applyAll(){
-  const t=rawGet('mf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+  applyTheme(themeMode());
   applySim(rawGet('mf-sim'));renderPersonal();renderChecklist();syncNote();
 }
 function syncNote(){const n=document.getElementById('syncNote');if(n)n.textContent=window.MF_USER?'Salvo na sua conta: favoritos, consultas, checklist, simulador e quiz acompanham você em qualquer aparelho.':'Entre na sua conta para salvar favoritos, histórico, checklist, simulador e quiz na nuvem. Sem login, ficam só neste navegador.'}
