@@ -760,12 +760,22 @@ function fam(code){const d=String(code).replace(/\D/g,'');if(d.length<3||!D1[d[0
 const famLabel=code=>fam(code)||'Faixa não identificada nesta referência — consulte a tabela oficial';
 /* ===== tema, reveal, stats ===== */
 (function(){
-  try{const t=localStorage.getItem('mf-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
-  $('#theme').onclick=()=>{
-    const cur=document.documentElement.dataset.theme||'dark';
-    const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;
-    try{localStorage.setItem('mf-theme',n)}catch(e){}cloudPush('mf-theme',n);
-  };
+  const themeButtons=[...document.querySelectorAll('[data-theme-choice]')];
+  function applyTheme(choice,save){
+    const mode=choice==='system'?'system':choice;
+    if(mode==='light'||(mode==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.dataset.theme='light';
+    else document.documentElement.dataset.theme='dark';
+    themeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===mode)));
+    if(save){try{localStorage.setItem('mf-theme',mode)}catch(e){}cloudPush('mf-theme',mode);}
+  }
+  let savedTheme='system';try{savedTheme=localStorage.getItem('mf-theme')||'system'}catch(e){}
+  applyTheme(savedTheme,false);
+  themeButtons.forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice,true)));
+  if(window.matchMedia){
+    const systemTheme=window.matchMedia('(prefers-color-scheme: light)');
+    const onSystemChange=()=>{let current='system';try{current=localStorage.getItem('mf-theme')||'system'}catch(e){}if(current==='system')applyTheme('system',false)};
+    if(systemTheme.addEventListener)systemTheme.addEventListener('change',onSystemChange);else if(systemTheme.addListener)systemTheme.addListener(onSystemChange);
+  }
   const els=document.querySelectorAll('.rev');
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
