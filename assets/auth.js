@@ -51,7 +51,8 @@
 
   var btn = el('button', { id: 'mf-login', type: 'button', 'aria-haspopup': 'dialog' }, 'Entrar');
   var navWrap = document.querySelector('.nav .wrap'), theme = document.getElementById('theme');
-  if (navWrap) navWrap.insertBefore(btn, theme || null); else document.body.appendChild(btn);
+  var slot = document.getElementById('mf-slot');
+  if (slot) slot.appendChild(btn); else if (navWrap) navWrap.insertBefore(btn, theme || null); else document.body.appendChild(btn);
 
   var dlg = el('dialog', { id: 'mf-dlg', 'aria-labelledby': 'mf-t' });
   dlg.innerHTML = '<button type="button" class="mf-x" aria-label="Fechar">&times;</button><div class="mf-in"><h2 id="mf-t"></h2><p id="mf-d"></p><form id="mf-form" novalidate></form><div id="mf-msg" role="status" aria-live="polite"></div><div class="mf-alt" id="mf-alt"></div></div>';
@@ -193,7 +194,7 @@
       if (r && r.data && r.data.plano) { plano = r.data.plano; window.MF_PLANO = plano; if (dlg.open && view === 'conta') show('conta'); }
     }, function () {});
   }
-  function setUser(u) { user = u || null; window.MF_USER = user ? { id: user.id, email: user.email } : null; paint(); loadPlan(); if (!user) { plano = null; window.MF_PLANO = null; } }
+  function setUser(u) { user = u || null; window.MF_USER = user ? { id: user.id, email: user.email, nome: (user.user_metadata && user.user_metadata.nome) || '' } : null; paint(); loadPlan(); if (!user) { plano = null; window.MF_PLANO = null; } }
 
   function salvarNome() {
     var inp = form.querySelector('#mf-nome'), n = ((inp && inp.value) || '').replace(/\s+/g, ' ').trim();
